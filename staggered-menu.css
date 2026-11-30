@@ -35,16 +35,38 @@
 }
 
 .sm-logo {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
+  justify-content: center;
   user-select: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .sm-logo-img {
   display: block;
-  height: 32px;
+  height: 60px;
   width: auto;
   object-fit: contain;
+  flex-shrink: 0;
+  opacity: 1;
+}
+
+.sm-logo-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  pointer-events: auto;
+}
+
+.staggered-menu-wrapper.is-visible .sm-logo {
+  opacity: 1;
 }
 
 .sm-toggle {

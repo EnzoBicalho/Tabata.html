@@ -468,9 +468,9 @@
 
 /* Host integration. Joined / Pill / Fill / Dot / Glass / Medium / Never. */
 .site-header.pill-nav{
- --pn-h:50px;--pn-pad:4px;--pn-inner:42px;--pn-x:26px;--pn-font:14px;--pn-gap:8px;--pn-mark:22px;
- --pn-surface:rgba(9,17,25,.82);--pn-edge:rgba(173,196,218,.13);--pn-rim:rgba(218,234,247,.06);
- --pn-shadow:0 18px 40px -18px rgba(0,0,0,.7),0 4px 12px -6px rgba(0,0,0,.4);
+  --pn-h:50px;--pn-pad:4px;--pn-inner:42px;--pn-x:26px;--pn-font:14px;--pn-gap:8px;--pn-mark:22px;
+  --pn-surface:transparent;--pn-edge:rgba(173,196,218,.13);--pn-rim:rgba(218,234,247,.06);
+  --pn-shadow:none;
  --pn-text:rgba(220,229,235,.68);--pn-strong:#dce5eb;--pn-pill:#0000ff;--pn-pill-ink:#fff;--pn-dot:#0000ff;
  --pn-pill-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px -6px rgba(0,0,0,.45);
  --pn-ring:rgba(173,196,218,.65);--pn-blur:blur(20px) saturate(1.15);
