@@ -7,7 +7,8 @@
 .lh-surface>.lh-background{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none;}
 .lh-surface>.lh-stage{position:absolute;inset:0;z-index:2;}
 .lh-canvas{display:block;width:100%;height:100%;touch-action:pan-y;}
-.lh-mark{position:fixed;top:20px;left:50%;z-index:1001;margin:0;transform:translateX(-50%);font:800 30px/.9 'Syne',sans-serif;letter-spacing:-.08em;color:#f4f4ed;text-decoration:none;opacity:0;visibility:hidden;}
+.lh-mark{position:fixed;top:15px;left:50%;z-index:1001;display:block;width:42px;height:42px;margin:0;transform:translateX(-50%);text-decoration:none;opacity:0;visibility:hidden;}
+.lh-mark img{display:block;width:100%;height:100%;object-fit:contain;}
 body.hero-in-view .lh-mark{opacity:1;visibility:visible;}
 .lh-mark:focus-visible{outline:1px solid currentColor;outline-offset:8px;}
 .lh-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
@@ -34,7 +35,7 @@ body.hero-in-view:not(.hero-header-managed) .site-header{opacity:0!important;vis
 @media(max-width:768px){
  .hero.lando-hero{min-height:520px;}
  .lh-hero-name{top:19%;}
- .lh-mark{font-size:23px;}
+ .lh-mark{top:14px;width:36px;height:36px;}
  .lh-surface>.lh-card{width:72px;height:150px;left:12px;bottom:12px;font-size:7px;}
  .lh-surface>.lh-touch{display:flex;}
  .lh-canvas.is-touch-locked{touch-action:none;}

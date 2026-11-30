@@ -39,7 +39,7 @@
 .reachout__copy{max-width:370px;margin:27px 0 0;font:300 12px/1.9 'Inter',sans-serif;color:#7c91a2;}
 .reachout__panel{position:relative;padding:28px;border:1px solid #6c7d8f40;border-radius:9px;background:#0c131eb3;}
 .reachout__panel-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:24px;border-bottom:1px solid #8295a629;font:300 8px/1.5 'Inter',sans-serif;color:#6f8596;letter-spacing:.05em;}
-.reachout__monogram{font:800 20px/1 Syne,sans-serif;letter-spacing:-.08em;color:#dbe9ee;}
+.reachout__monogram{display:block;width:25px;height:25px;object-fit:contain;}
 .reachout__email{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:26px 0 21px;color:#e0e8ee;font:400 clamp(11px,1.13vw,17px)/1.5 'Inter',sans-serif;letter-spacing:-.045em;}
 .reachout__email>span:last-child{font-size:22px;color:#8a9dff;}
 .reachout__email>span:first-child{overflow-wrap:anywhere;}

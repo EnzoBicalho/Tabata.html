@@ -103,13 +103,13 @@ export function initProfileCards({gsap}){
       if(!disposed){github=data;renderGithub();}
     }catch{if(!disposed)root.querySelector('[data-github-updated]').textContent=text('unavailable');}
   }
-  let loaded=false;
-  function schedule(){clearInterval(timer);if(visible&&!document.hidden){if(!loaded){loaded=true;loadGithub();}refresh();timer=setInterval(refresh,widget?5000:60000);}}
+  let loaded=false,githubTimer;
+  function schedule(){clearInterval(timer);clearInterval(githubTimer);if(visible&&!document.hidden){if(!loaded){loaded=true;loadGithub();}refresh();timer=setInterval(refresh,widget?5000:60000);githubTimer=setInterval(loadGithub,60000);}}
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();},{rootMargin:'200px'});observer.observe(root);
   document.addEventListener('visibilitychange',schedule,{signal});
-  window.addEventListener('focus',()=>{if(visible&&!document.hidden)refresh();},{signal});
-  window.addEventListener('online',()=>{if(visible&&!document.hidden)refresh();},{signal});
-  function dispose(){disposed=true;abort.abort();observer.disconnect();experience.dispose();contributions.dispose();activeDays.dispose();spotlights.forEach(spotlight=>spotlight.dispose());clearInterval(timer);}
+  window.addEventListener('focus',()=>{if(visible&&!document.hidden){refresh();loadGithub();}},{signal});
+  window.addEventListener('online',()=>{if(visible&&!document.hidden){refresh();loadGithub();}},{signal});
+  function dispose(){disposed=true;abort.abort();observer.disconnect();experience.dispose();contributions.dispose();activeDays.dispose();spotlights.forEach(spotlight=>spotlight.dispose());clearInterval(timer);clearInterval(githubTimer);}
   window.addEventListener('pagehide',e=>{if(!e.persisted)dispose();},{signal});
   root.cards={dispose,refresh,get counter(){return experience;},get counters(){return {experience,contributions,activeDays};},get github(){return github;},get spotify(){return spotify;}};return root.cards;
 }

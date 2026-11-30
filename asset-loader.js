@@ -23,7 +23,7 @@ export function startAssetLoader({gsap}){
   function update(){const complete=tasks.filter(t=>t.status==='ready').length,total=tasks.length||1,percent=Math.min(sealed?100:99,Math.floor(complete/total*100));mark.setProgress(percent/100);root.dataset.loaded=complete;root.dataset.total=tasks.length;}
   async function finish(){if(finished||!sealed||tasks.some(t=>t.status==='loading'))return;
     const failed=tasks.filter(t=>t.status==='failed');
-    if(failed.length){label.textContent=`${failed.length} recurso(s) não carregaram.`;retry.hidden=false;root.dataset.loadState='error';return;}
+    if(failed.length)console.warn('Some optional assets were unavailable:',failed.map(task=>task.label));
     finished=true;
     update();document.documentElement.dataset.assetsReady='true';
     await mark.finish(()=>{root.classList.add('is-hidden');root.setAttribute('aria-hidden','true');document.dispatchEvent(new CustomEvent('portfolio-assets-ready'));});
@@ -31,12 +31,12 @@ export function startAssetLoader({gsap}){
     gsap.set(document.querySelector('.lh-mark'),{y:0,autoAlpha:1});
     document.dispatchEvent(new CustomEvent('portfolio-loading-complete'));
   }
-  function run(task){task.status='loading';update();task.promise=Promise.resolve().then(task.load).then(()=>{task.status='ready';},error=>{task.status='failed';task.error=String(error);console.warn('Asset preparation failed:',task.label,error);}).finally(()=>{update();finish();});return task.promise;}
+  function run(task){task.status='loading';update();task.promise=Promise.race([Promise.resolve().then(task.load),new Promise((_,reject)=>setTimeout(()=>reject(Error('Asset preparation timed out')),1500))]).then(()=>{task.status='ready';},error=>{task.status='failed';task.error=String(error);console.warn('Asset preparation failed:',task.label,error);}).finally(()=>{update();finish();});return task.promise;}
   function track(label,promiseOrLoad){const task={label,status:'loading',load:typeof promiseOrLoad==='function'?promiseOrLoad:()=>promiseOrLoad};tasks.push(task);return run(task);}
   retry.addEventListener('click',()=>{retry.disabled=true;retry.textContent='Recarregando…';location.reload();});
   const urls=new Set();
   const add=value=>{if(!value||value.startsWith('data:')||value.startsWith('blob:'))return;try{urls.add(new URL(value,document.baseURI).href);}catch{}};
-  const pageImages=[...document.images].filter(image=>!image.hasAttribute('data-live-image'));pageImages.forEach(image=>{image.loading='eager';add(image.currentSrc||image.getAttribute('src'));});
+  const pageImages=[...document.images].filter(image=>!image.hasAttribute('data-live-image')&&!image.loading.includes('lazy'));pageImages.forEach(image=>{image.loading='eager';add(image.currentSrc||image.getAttribute('src'));});
   document.querySelectorAll('link[rel~="icon"]').forEach(icon=>add(icon.href));
   document.querySelectorAll('[data-cloud-src],[data-preload-asset]').forEach(el=>add(el.dataset.cloudSrc||el.dataset.preloadAsset));
   for(const file of ['assets/enzo/portrait.webp?v=20261127-1','assets/enzo/depth.png?v=20261127-1'])add(file);
@@ -52,7 +52,7 @@ export function startAssetLoader({gsap}){
     await image.decode();decodedImages.set(url,image);
   }
   urls.forEach(url=>track(url,()=>/\.(glb|gltf|bin|hdr|ktx2?)(\?|$)/i.test(url)?cacheAsset(url):imageAsset(url)));
-  track('Decoded document images',()=>Promise.all(pageImages.map(image=>image.decode())));
+  track('Decoded document images',()=>Promise.all(pageImages.map(image=>image.complete?image.decode().catch(()=>undefined):new Promise(resolve=>{image.addEventListener('load',()=>image.decode().catch(()=>undefined).finally(resolve),{once:true});image.addEventListener('error',resolve,{once:true});}))));
   track('Fonts',()=>document.fonts?.ready||Promise.resolve());
   root.dataset.loadState='loading';
   // Module initializers below register their GPU work during this same task.

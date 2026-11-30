@@ -73,6 +73,13 @@
   outline: none;
 }
 
+.pill-nav__logo-link img {
+  display: block;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
 .pill-nav[data-layout='joined'] .pill-nav__logo {
   width: var(--pn-inner);
   height: var(--pn-inner);

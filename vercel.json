@@ -3,6 +3,7 @@
   "outputDirectory": ".",
   "installCommand": "echo 'No install needed'",
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

@@ -1,8 +1,8 @@
 /** Section entry starts a timed sequence; scroll position never scrubs its progress. */
 export function initHeroHeader({root,gsap,reduceMotion,signal,beforeTransition}){
   const header=document.querySelector('.site-header'),mark=document.querySelector('.lh-mark');
-  const brand=header.querySelector('.brand'),markDot=mark.querySelector('span');
-  const originalColor=getComputedStyle(mark).color,originalDotColor=getComputedStyle(markDot).color;
+  const brand=header.querySelector('.brand');
+  const originalColor=getComputedStyle(mark).color;
   const geometryProps='width,height,left,right,top,marginLeft,marginRight,borderRadius,transform,transformOrigin';
   let inHero=null,wantedHero=true,running=false,timeline,disposed=false;
   const controls=()=>[...header.querySelectorAll('.pill-nav__bar')].filter(el=>getComputedStyle(el).display!=='none');
@@ -30,7 +30,7 @@ export function initHeroHeader({root,gsap,reduceMotion,signal,beforeTransition})
     inHero=hero;running=false;header.classList.remove('is-morphing');fullGeometry();
     gsap.set(header,{autoAlpha:hero?0:1});gsap.set(brand,{autoAlpha:hero?0:1});
     gsap.set(controls(),{autoAlpha:hero?0:1,y:0});
-    if(hero){gsap.set(mark,{autoAlpha:1,x:0,y:0,scale:1,color:originalColor});gsap.set(markDot,{color:originalDotColor});}
+    if(hero)gsap.set(mark,{autoAlpha:1,x:0,y:0,scale:1,color:originalColor});
     else gsap.set(mark,{autoAlpha:0});
     header.inert=hero;mark.inert=!hero;setStage(hero?'hero':'header');
     if(wantedHero!==hero)animate(wantedHero);
@@ -49,8 +49,7 @@ export function initHeroHeader({root,gsap,reduceMotion,signal,beforeTransition})
       setStage('moving-logo');gsap.set(mark,{autoAlpha:1});
       gsap.set(brand,{autoAlpha:0});gsap.set(buttons,{autoAlpha:0,y:7});
       gsap.set(header,{autoAlpha:0});circleGeometry(l);
-      timeline.to(mark,{x:l.x,y:l.y,scale:l.scale,color:getComputedStyle(brand).color,duration:.6,ease:'power3.inOut'},0)
-        .to(markDot,{color:getComputedStyle(brand.querySelector('span')).color,duration:.6,ease:'power3.inOut'},0)
+      timeline.to(mark,{x:l.x,y:l.y,scale:l.scale,duration:.6,ease:'power3.inOut'},0)
         .call(()=>setStage('circle'),null,.6)
         .to(header,{autoAlpha:1,duration:.22,ease:'power2.out'},.6)
         .call(()=>setStage('expanding'),null,.82)
@@ -59,8 +58,7 @@ export function initHeroHeader({root,gsap,reduceMotion,signal,beforeTransition})
         .call(()=>setStage('controls'),null,1.54)
         .to(buttons,{autoAlpha:1,y:0,duration:.32,stagger:.055,ease:'power2.out'},1.54);
     }else{
-      setStage('hiding-controls');gsap.set(mark,{autoAlpha:0,x:l.x,y:l.y,scale:l.scale,color:getComputedStyle(brand).color});
-      gsap.set(markDot,{color:getComputedStyle(brand.querySelector('span')).color});
+      setStage('hiding-controls');gsap.set(mark,{autoAlpha:0,x:l.x,y:l.y,scale:l.scale});
       // Freeze the full rectangle before contracting it into the same circle.
       gsap.set(header,{left:l.box.left,right:'auto',top:l.box.top,width:l.box.width,height:l.box.height,marginLeft:0,marginRight:0,borderRadius:9999});
       timeline.to(buttons,{autoAlpha:0,y:7,duration:.18,stagger:.025,ease:'power1.out'},0)
@@ -69,8 +67,7 @@ export function initHeroHeader({root,gsap,reduceMotion,signal,beforeTransition})
         .to(header,{left:l.circleLeft,width:l.box.height,duration:.55,ease:'power3.inOut'},.24)
         .to(header,{autoAlpha:0,duration:.18,ease:'power1.out'},.79)
         .call(()=>setStage('centering-logo'),null,.97)
-        .to(mark,{x:0,y:0,scale:1,color:originalColor,duration:.6,ease:'power3.inOut'},.97)
-        .to(markDot,{color:originalDotColor,duration:.6,ease:'power3.inOut'},.97);
+        .to(mark,{x:0,y:0,scale:1,duration:.6,ease:'power3.inOut'},.97);
     }
   }
   function updateSection(){
@@ -86,6 +83,6 @@ export function initHeroHeader({root,gsap,reduceMotion,signal,beforeTransition})
     disposed=true;timeline?.kill();header.classList.remove('is-morphing');header.inert=false;mark.inert=true;
     delete header.dataset.heroHeaderState;document.body.classList.remove('hero-header-managed');
     fullGeometry();gsap.set([header,brand,...controls()],{clearProps:'opacity,visibility,transform'});
-    gsap.set(mark,{clearProps:'opacity,visibility,transform,color'});gsap.set(markDot,{clearProps:'color'});
+    gsap.set(mark,{clearProps:'opacity,visibility,transform,color'});
   };
 }

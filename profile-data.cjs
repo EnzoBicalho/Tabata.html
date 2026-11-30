@@ -24,7 +24,7 @@ function parseContributions(html,username){
 }
 
 function createProfileData({root,env=process.env,fetcher=fetch}){
-  const username='bicas777',snapshot=path.join(root,'data/github-contributions.json');
+  const username='EnzoBicalho',snapshot=path.join(root,'data/github-contributions.json');
   const privateDir=path.join(root,'.local'),tokenFile=path.join(privateDir,'spotify-token.json');
   let github,githubPending,tracksCache,tracksPending,token,tokenPending,widgetCache,widgetPending;
   try{github=JSON.parse(fs.readFileSync(snapshot,'utf8'));}catch{}
@@ -48,7 +48,7 @@ function createProfileData({root,env=process.env,fetcher=fetch}){
     return tokenPending;
   }
   async function contributions(){
-    if(github&&Date.now()-Date.parse(github.updatedAt)<3600000)return github;
+    if(github&&github.username===username&&Date.now()-Date.parse(github.updatedAt)<300000)return github;
     if(!githubPending)githubPending=(async()=>{
       const response=await fetcher(`https://github.com/users/${username}/contributions`,{headers:{'User-Agent':'Enzo-Portfolio','Accept-Language':'en-US'},signal:AbortSignal.timeout(12000)});
       if(!response.ok)throw new Error('GitHub unavailable.');
