@@ -469,7 +469,7 @@ main { position:relative; z-index:1; }
   bottom: 120%;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(0, 0, 0, 0);
   color: #fff;
   padding: 6px 12px;
   border-radius: 4px;
