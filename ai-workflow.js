@@ -5,7 +5,7 @@ export function initAIWorkflow({gsap,ScrollTrigger,cursor}){
   const cursorRoot=document.querySelector('.user-cursor');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
   const abort=new AbortController(),{signal}=abort;
-  const agents=[['Claude','estrutura','#c07954'],['Codex','interface','#5869ee'],['Atlas','visual','#648f78']].map(([name,task,color])=>{
+  const agents=[['Claude','estrutura','#c07954'],['Codex','interface','#5869ee'],['Kimi','visual','#3dac71']].map(([name,task,color])=>{
     const el=document.createElement('div');el.className='ai-agent';el.style.setProperty('--agent-color',color);
     el.innerHTML=cursorRoot.querySelector('svg').outerHTML+`<span class="ai-agent__label">${name}<small>${task}</small></span>`;
     el.querySelector('path').setAttribute('fill',color);layer.append(el);return el;

@@ -24,7 +24,7 @@ export function initHeroHeader({root,gsap,reduceMotion,signal,beforeTransition})
     // Animate one fixed surface's dimensions so glass blur, border and corner
     // radii keep their original appearance instead of being stretched by scaleX.
     gsap.set(header,{left:l.circleLeft,right:'auto',top:l.box.top,width:l.box.height,height:l.box.height,
-      marginLeft:0,marginRight:0,borderRadius:9999});
+      marginLeft:0,marginRight:0,borderRadius:12});
   }
   function settle(hero){
     inHero=hero;running=false;header.classList.remove('is-morphing');fullGeometry();
@@ -60,7 +60,7 @@ export function initHeroHeader({root,gsap,reduceMotion,signal,beforeTransition})
     }else{
       setStage('hiding-controls');gsap.set(mark,{autoAlpha:0,x:l.x,y:l.y,scale:l.scale});
       // Freeze the full rectangle before contracting it into the same circle.
-      gsap.set(header,{left:l.box.left,right:'auto',top:l.box.top,width:l.box.width,height:l.box.height,marginLeft:0,marginRight:0,borderRadius:9999});
+      gsap.set(header,{left:l.box.left,right:'auto',top:l.box.top,width:l.box.width,height:l.box.height,marginLeft:0,marginRight:0,borderRadius:12});
       timeline.to(buttons,{autoAlpha:0,y:7,duration:.18,stagger:.025,ease:'power1.out'},0)
         .set(brand,{autoAlpha:0},.24).set(mark,{autoAlpha:1},.24)
         .call(()=>setStage('contracting'),null,.24)

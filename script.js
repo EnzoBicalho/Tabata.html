@@ -183,16 +183,62 @@ function applyLanguage(language) {
     if (value) element.setAttribute("aria-label", value);
   });
   if (languageToggle) {
-    languageToggle.querySelector(".language-toggle__active").textContent = activeLanguage.toUpperCase();
-    languageToggle.querySelector("[data-language-copy]").textContent = activeLanguage.toUpperCase();
     languageToggle.setAttribute("aria-label", activeLanguage === "pt" ? "Mudar idioma para inglês" : "Change language to Portuguese");
   }
   safeStorage.set("portfolio-language", activeLanguage);
   document.dispatchEvent(new CustomEvent("portfolio-language-change", { detail: { language: activeLanguage } }));
 }
 
+function showLanguageChangeToast(language) {
+  // Remove any existing toast
+  const existing = document.querySelector(".language-toast");
+  if (existing) existing.remove();
+
+  const msg = language === "en" ? "Language changed to English 🇺🇸" : "Idioma alterado para português 🇧🇷";
+
+  const toast = document.createElement("div");
+  toast.className = "language-toast";
+  toast.setAttribute("aria-live", "polite");
+  toast.setAttribute("aria-atomic", "true");
+  toast.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;">
+      <svg class="toast-check-icon" width="16" height="16" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M100,15a85,85,0,1,0,85,85A84.93,84.93,0,0,0,100,15Zm0,150a65,65,0,1,1,65-65A64.87,64.87,0,0,1,100,165Zm0-82.5a10,10,0,0,0-10,10V140a10,10,0,0,0,20,0V92.5A10,10,0,0,0,100,82.5ZM100,50A10,10,0,0,0,90,60v5a10,10,0,0,0,20,0V60A10,10,0,0,0,100,50Z" fill="currentColor" stroke="currentColor" stroke-width="0.5"></path></g></svg>
+      <span>${msg}</span>
+    </div>
+    <button class="language-toast-close" aria-label="Fechar" style="margin-left:auto;background:none;border:none;color:currentColor;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  `;
+  document.body.appendChild(toast);
+
+  const dismiss = () => {
+    toast.classList.add("is-exiting");
+    toast.addEventListener("animationend", () => toast.remove(), { once: true });
+  };
+
+  // Auto-remove after 5 seconds
+  const timer = setTimeout(dismiss, 5000);
+
+  // Close on button click
+  toast.querySelector(".language-toast-close")?.addEventListener("click", () => {
+    clearTimeout(timer);
+    dismiss();
+  });
+
+  // Remove on escape key
+  const escHandler = (e) => {
+    if (e.key === "Escape") {
+      clearTimeout(timer);
+      dismiss();
+      document.removeEventListener("keydown", escHandler);
+    }
+  };
+  document.addEventListener("keydown", escHandler);
+}
+
 languageToggle?.addEventListener("click", () => {
   applyLanguage(activeLanguage === "pt" ? "en" : "pt");
+  showLanguageChangeToast(activeLanguage);
 });
 applyLanguage(activeLanguage);
 initPillNav();
@@ -754,18 +800,143 @@ window.addEventListener("focus", () => { document.title = originalTitle; });
     const delta = (timestamp - lastTime) / 1000;
     lastTime = timestamp;
 
-    const easing = 0.08;
-    currentSpeed += (targetSpeed - currentSpeed) * easing;
+    // Verificar se o card está aberto observando o DOM
+    const card = document.querySelector(".logoloop__click-card");
+    const cardOpen = card && card.classList.contains("is-open");
 
-    offset -= currentSpeed * delta;
-    const listWidth = list.offsetWidth;
-    if (Math.abs(offset) >= listWidth) {
-      offset = 0;
+    if (!cardOpen) {
+      const easing = 0.08;
+      currentSpeed += (targetSpeed - currentSpeed) * easing;
+
+      offset -= currentSpeed * delta;
+      const listWidth = list.offsetWidth;
+      if (Math.abs(offset) >= listWidth) {
+        offset = 0;
+      }
+      track.style.transform = `translate3d(${offset}px, 0, 0)`;
     }
-    track.style.transform = `translate3d(${offset}px, 0, 0)`;
 
     requestAnimationFrame(animate);
   }
   requestAnimationFrame(animate);
 })();
+
+// --- Logoloop click card ---
+(function () {
+  const logos = document.querySelectorAll(".logoloop__item");
+  const card = document.createElement("div");
+  card.className = "logoloop__click-card";
+  card.innerHTML = `
+    <div class="logoloop__card-inner">
+      <div class="logoloop__card-content">
+        <img class="logoloop__card-img" src="" alt="" style="width:32px;height:32px;">
+        <span class="logoloop__card-name"></span>
+      </div>
+      <button class="logoloop__card-close" aria-label="Fechar"><svg viewBox="0 0 24 24" style="width: 100%; height: 100%; stroke: #fff; fill:none;" aria-hidden="true"><path d="M16 16L12 12M12 12L8 8M12 12L16 8M12 12L8 16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  `;
+  document.body.appendChild(card);
+
+  let cardOpen = false;
+  let lastClickedLogo = null;
+
+  // Função para atualizar posição do card
+  function updateCardPosition() {
+    if (!cardOpen || !lastClickedLogo) return;
+    
+    const rect = lastClickedLogo.getBoundingClientRect();
+    card.style.left = rect.left + rect.width / 2 + "px";
+    card.style.top = rect.bottom + 8 + "px";
+  }
+
+  // Posicionar card ao abrir - abaixo da logo clicada
+  logos.forEach((logo) => {
+    logo.addEventListener("click", (e) => {
+      e.stopPropagation();
+      cardOpen = true;
+      lastClickedLogo = logo;
+
+      // Pegar a URL da imagem do logo (src ou data-src)
+      const logoImg = logo.querySelector("img");
+      const logoSrc = logoImg?.src || "";
+      
+      // Set the logo image in the card
+      const cardImg = card.querySelector(".logoloop__card-img");
+      if (cardImg) {
+        cardImg.src = logoSrc || "assets/react.svg";
+        
+        // Aguardar a imagem carregar antes de aplicar o filtro
+        if (cardImg.complete) {
+          aplicarFiltroBranco();
+        } else {
+          cardImg.onload = aplicarFiltroBranco;
+        }
+      }
+      
+      function aplicarFiltroBranco() {
+        // Remover qualquer filter anterior
+        cardImg.style.removeProperty("filter");
+        // Aplicar filter brightness 1000% inline com !important
+        // O !important no inline style tem a maior prioridade
+        cardImg.style.cssText += "filter: brightness(1000%) !important;";
+        // Adicionar classe CSS white como backup
+        cardImg.classList.add("white");
+        // Forçar re-paint para aplicar as mudanças
+        void cardImg.offsetWidth;
+      }
+
+      // Posicionar abaixo da logo, com margem de 8px
+      updateCardPosition();
+
+      // Forçar repaint para posição correta
+      void card.offsetWidth;
+
+      // Show logo name in white
+      const name = logoImg?.alt || logo.dataset.name || "";
+      const cardName = card.querySelector(".logoloop__card-name");
+      if (cardName) {
+        cardName.style.color = "#fff";
+        cardName.textContent = name;
+      }
+
+      card.classList.add("is-open");
+    });
+  });
+
+  // Atualizar posição do card durante scroll
+  window.addEventListener("scroll", updateCardPosition, true);
+  window.addEventListener("wheel", updateCardPosition, { passive: true });
+
+  // Fechar ao clicar no X
+  const closeBtn = card.querySelector(".logoloop__card-close");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      cardOpen = false;
+      lastClickedLogo = null;
+      card.classList.remove("is-open");
+      card.style.left = "";
+      card.style.top = "";
+    });
+  }
+
+  // Fechar ao clicar fora do card OU fora da logo
+  document.addEventListener("click", (e) => {
+    const currentCard = document.querySelector(".logoloop__click-card.is-open");
+    if (!currentCard) return;
+
+    const isClickOnCard = currentCard.contains(e.target);
+    const isClickOnLogo = logos.some(logo => logo.contains(e.target));
+
+    if (!isClickOnCard && !isClickOnLogo && cardOpen) {
+      cardOpen = false;
+      lastClickedLogo = null;
+      currentCard.classList.remove("is-open");
+      currentCard.style.left = "";
+      currentCard.style.top = "";
+    }
+  });
+})();
+
+/* Full logo loop code starts here */
 
