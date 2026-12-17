@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Conexão em tempo real com o backend
   const events = new EventSource(
-    'http://localhost:3000/events'
+    'https://tabatahtml-production.up.railway.app/events'
   );
 
   // Recebe atualizações de presença
