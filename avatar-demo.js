@@ -1,5 +1,6 @@
 ﻿// Avatar Demo - JavaScript puro com Discord Presence em tempo real
 // Animação de sparkline ao mudar de status (estilo React ClickSpark)
+// ANIMATION FICA ACIMA DO PONTINHO DO STATUS
 
 function createAvatar(src, alt, fallbackText, status = 'unknown') {
   const avatar = document.createElement('div');
@@ -15,7 +16,7 @@ function createAvatar(src, alt, fallbackText, status = 'unknown') {
     position: fixed;
     top: 1rem;
     right: 2rem;
-    z-index: 1000;
+    z-index: 1002;  /* Aumentado para garantir fique acima do canvas */
     flex-shrink: 0;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     transition: background 0.3s ease;
@@ -75,11 +76,12 @@ function createAvatar(src, alt, fallbackText, status = 'unknown') {
     fallback.style.display = 'none';
   };
 
-  // Bolinha de status
+  // Bolinha de status - POSICIONAMENTO RELATIVO AO AVATAR
   const statusDot = document.createElement('div');
 
   statusDot.className = 'avatar-status-dot';
 
+  // Style inline com background baseada no status
   statusDot.style.cssText = `
     width: 14px;
     height: 14px;
@@ -91,9 +93,10 @@ function createAvatar(src, alt, fallbackText, status = 'unknown') {
     border: 2px solid #030609;
     box-shadow: 0 1px 2px rgba(0,0,0,0.2);
     transition: background-color 0.25s ease;
+    z-index: 1003;  /* Acima do canvas */
   `;
 
-  // Montar avatar
+  // Montar avatar: avatar -> img -> fallback -> statusDot
   avatar.appendChild(img);
   avatar.appendChild(fallback);
   avatar.appendChild(statusDot);
@@ -101,7 +104,7 @@ function createAvatar(src, alt, fallbackText, status = 'unknown') {
   return { avatar, statusDot, statusColor };
 }
 
-// Easing functions (do React ClickSpark)
+// Easing functions (exatas do React ClickSpark)
 const EASINGS = {
   linear: t => t,
   'ease-in': t => t * t,
@@ -149,18 +152,17 @@ const channels = (ctx, color) => {
   return [0, 0, 0];
 };
 
-// Main ClickSpark component adapted for avatar status changes
-const ClickSpark = (function() {
+// Main animation system - adaptado para ficar acima do pontinho do status
+const StatusSparkSystem = (function() {
   let canvas = null;
   let ctx = null;
   let dpr = 1;
-  let bursts = [];
-  let raf = null;
-  let lastSparkTime = 0;
+  let isAnimating = false;
+  let lastStatus = 'unknown';
 
   const init = () => {
     const sparkCanvas = document.getElementById('status-spark-canvas');
-    if (!sparkCanvas) return;
+    if (!sparkCanvas) return null;
 
     canvas = sparkCanvas;
     ctx = canvas.getContext('2d');
@@ -171,144 +173,117 @@ const ClickSpark = (function() {
 
   const resize = () => {
     if (!canvas) return;
-    const rect = canvas.parentElement?.getBoundingClientRect() || { width: 40, height: 40 };
-    canvas.width = Math.floor(rect.width * dpr);
-    canvas.height = Math.floor(rect.height * dpr);
+    // Usa o avatar como referência para tamanho
+    const avatar = document.querySelector('.avatar-root') || 
+                   document.querySelector('[style*="position: fixed; top: 1rem; right: 2rem"]');
+    if (avatar) {
+      const rect = avatar.getBoundingClientRect();
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+    } else {
+      canvas.width = Math.floor(80 * dpr);
+      canvas.height = Math.floor(80 * dpr);
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
 
-  // Sparkliner principal - adaptado para avatar
-  const sparkline = (startX, startY, color, status) => {
-    if (!ctx) return;
+  // Função principal de sparkline - desenha acima do pontinho
+  const drawSparkline = (status, colorString) => {
+    if (!ctx || isAnimating) return;
+    isAnimating = true;
+    lastStatus = status;
 
-    // Configurações baseadas no status
-    const sparkCount = 8; // Igual ao cursor
+    // Obtém posição do status dot relative ao avatar
+    const statusDot = document.querySelector('.avatar-status-dot');
+    if (!statusDot) {
+      isAnimating = false;
+      return;
+    }
+
+    const avatar = statusDot.parentElement;
+    if (!avatar) {
+      isAnimating = false;
+      return;
+    }
+
+    const avatarRect = avatar.getBoundingClientRect();
+    const dotRect = statusDot.getBoundingClientRect();
+
+    // Centro do avatar (onde os sparks emanam)
+    const centerX = avatarRect.left + avatarRect.width / 2;
+    const centerY = avatarRect.top + avatarRect.height / 2;
+
+    // Configurações baseadas no status (iguais ao cursor)
+    const sparkCount = 8;
     const sparkRadius = 30;
     const sparkSize = 14;
     const duration = 500;
-    const sparkWidth = 2;
-    const extraScale = 1;
+    const easing = EASINGS['ease-out'];
 
-    // Cria bursts
-    const now = performance.now();
-    const burst = {
-      x: startX,
-      y: startY,
-      start: now,
-      sparks: [],
-      settings: {
-        colors: [color],
-        size: sparkSize,
-        radius: sparkRadius * extraScale,
-        count: sparkCount,
-        width: sparkWidth,
-        duration,
-        ease: EASINGS['ease-out'],
-        shape: 'line',
-        randomness: 0.2,
-        gravity: 0,
-        spread: 360,
-        direction: 0,
-        glow: 0,
-        ring: false,
-        disabled: false,
-        className: '',
-        style: undefined,
-        children: undefined
-      },
-      canvas: canvas,
-      ctx: ctx,
-      ratio: dpr,
-      left: 0,
-      top: 0
-    };
+    // Cria o efeito de sparks
+    const startTime = performance.now();
+    const sparks = [];
 
-    // Cria sparks
-    const ANGLE_SPREAD = (Math.PI * 2) / sparkCount;
+    // Cria 8 sparks em ângulos circulares
     for (let i = 0; i < sparkCount; i++) {
-      const angle = (2 * Math.PI * i) / sparkCount;
-      burst.sparks.push({
+      const angle = (2 * Math.PI * i) / sparkCount - Math.PI / 4; // Start pointing outward
+      sparks.push({
         angle: angle,
-        reach: 1 + (Math.random() - 0.5) * 0.7 * 0.2,
-        scale: 1 + (Math.random() - 0.5) * 0.8 * 0.2,
-        life: 1 + (Math.random() - 0.5) * 0.5 * 0.2,
-        spin: Math.random() - 0.5,
-        color: color,
-        clear: ''
+        startTime: startTime,
+        color: colorString,
+        life: 1 + (Math.random() - 0.5) * 0.3,
+        reach: 1 + (Math.random() - 0.5) * 0.5
       });
     }
 
-    bursts.push(burst);
-
-    // Limita bursts máximo
-    if (bursts.length > 32) bursts.shift();
-
-    // Animação
+    // Loop de animação
     const animate = (timestamp) => {
-      if (!ctx || !canvas) return;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easing(progress); // 1 - Math.pow(1 - t, 3)
 
-      const elapsed = timestamp - burst.start;
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const REDUCED_MS = 320;
-
+      // Limpa canvas
       ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
 
-      bursts = bursts.filter(b => {
-        const bElapsed = timestamp - b.start;
-        if (bElapsed >= duration) {
-          b.canvas.remove();
-          return false;
-        }
+      // Desenha cada spark
+      for (const spark of sparks) {
+        const sparkProgress = elapsed / (duration * spark.life);
+        if (sparkProgress >= 1) continue;
 
-        const p = bElapsed / duration;
-        const eased = reduced ? 0.55 : b.settings.ease(clamp(p, 0, 1));
-        const seconds = reduced ? 0 : elapsed / 1000;
-        const distance = b.settings.radius * sparkCount * eased; // reach
-        const width = b.settings.width * 1; // scale
+        const e = easing(sparkProgress);
+        const distance = sparkRadius * e;
+        const width = sparkSize * (1 - e);
+        const alpha = 1 - e;
 
-        // Desenha cada spark
-        for (const spark of burst.sparks) {
-          const life = reduced ? REDUCED_MS : b.settings.duration * spark.life;
-          const sparkLife = elapsed / life;
-          if (sparkLife >= 1) continue;
+        if (alpha <= 0) continue;
 
-          const e = reduced ? 0.55 : b.settings.ease(clamp(sparkLife, 0, 1));
-          const fade = reduced ? 1 - sparkLife : 1 - ((sparkLife < 0.55 ? 4 * sparkLife * sparkLife * sparkLife : 1 - Math.pow(-2 * sparkLife + 2, 3) / 2));
+        const x1 = centerX;
+        const y1 = centerY;
+        const x2 = centerX + Math.cos(spark.angle) * distance;
+        const y2 = centerY + Math.sin(spark.angle) * distance;
 
-          if (fade <= 0) continue;
+        ctx.strokeStyle = spark.color;
+        ctx.lineWidth = Math.max(1, width);
+        ctx.globalAlpha = alpha;
+        ctx.lineCap = 'round';
 
-          ctx.strokeStyle = spark.color;
-          ctx.lineWidth = width;
-          ctx.globalAlpha = fade;
-          ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
 
-          // Desenha linha
-          const x1 = spark.x;
-          const y1 = spark.y;
-          const length = b.settings.size * e;
-          const x2 = x1 + Math.cos(spark.angle) * distance;
-          const y2 = y1 + Math.sin(spark.angle) * distance;
+      ctx.globalAlpha = 1;
 
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
-          ctx.stroke();
-        }
-
-        ctx.globalAlpha = 1;
-        return true;
-      });
-
-      if (bursts.length > 0) {
-        raf = requestAnimationFrame(animate);
+      // Continua animação se não terminou
+      if (progress < 1) {
+        requestAnimationFrame(animate);
       } else {
-        cancelAnimationFrame(raf);
-        raf = null;
-        bursts = [];
+        isAnimating = false;
       }
     };
 
-    if (!raf) raf = requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
   };
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -316,7 +291,7 @@ const ClickSpark = (function() {
   // Initialize
   init();
 
-  return { sparkline, init, resize, clamp };
+  return { drawSparkline, init, resize, clamp, isAnimating: () => isAnimating };
 })();
 
 // Inicialização
@@ -331,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.style.position = 'relative';
   document.body.appendChild(avatar);
 
-  // Canvas para animação de sparkline do status
+  // Canvas para animação - POSICIONADO COM Z-INDEX ALTISSIMO
   const sparkCanvas = document.createElement('canvas');
   sparkCanvas.id = 'status-spark-canvas';
   sparkCanvas.style.cssText = `
@@ -339,14 +314,14 @@ document.addEventListener('DOMContentLoaded', () => {
     top: 1rem;
     right: 2rem;
     pointer-events: none;
-    z-index: 1001;
+    z-index: 1004;  /* Máximo z-index - garante que fique acima de tudo incluindo o pontinho */
     width: 40px;
     height: 40px;
   `;
   document.body.appendChild(sparkCanvas);
 
-  // Inicializa o sistema de sparkline
-  ClickSpark.init();
+  // Inicializa sistema
+  StatusSparkSystem.init();
 
   const colors = {
     online: '#22c55e',
@@ -371,16 +346,12 @@ document.addEventListener('DOMContentLoaded', () => {
       statusDot.style.backgroundColor = colors[status] || colors.unknown;
       statusDot.title = `Discord: ${status}`;
 
-      // Obtém a cor atual calculada
+      // Obtém a cor atual calculada do status dot
       const currentColor = window.getComputedStyle(statusDot).backgroundColor;
 
-      // Trigger sparkline animation - sai do centro da bolinha
-      const dotRect = statusDot.getBoundingClientRect();
-      const avatarRect = avatar.getBoundingClientRect();
-      const centerX = avatarRect.left + avatarRect.width / 2;
-      const centerY = avatarRect.top + avatarRect.height / 2;
-
-      ClickSpark.sparkline(centerX, centerY, currentColor, status);
+      // Trigger sparkline animation - fica acima do pontinho do status
+      // O z-index 1004 do canvas garante que fique acima do z-index 1003 do dot
+      StatusSparkSystem.drawSparkline(status, currentColor);
 
       console.log('Discord status atualizado:', status);
 
