@@ -1,5 +1,5 @@
 ﻿// Avatar Demo - JavaScript puro com Discord Presence em tempo real
-// Com animação de sparkline ao mudar de status
+// Com animação de sparkline ao mudar de status (estilo cursor click)
 
 function createAvatar(src, alt, fallbackText, status = 'unknown') {
   const avatar = document.createElement('div');
@@ -101,90 +101,132 @@ function createAvatar(src, alt, fallbackText, status = 'unknown') {
   return { avatar, statusDot, statusColor };
 }
 
-// Animação de sparkline ao mudar de status
+// Animação de sparkline ao mudar de status (estilo cursor click)
 class StatusSpark {
-  constructor(x, y, color) {
-    this.x = x;
-    this.y = y;
-    this.color = color;
+  constructor() {
     this.sparks = [];
     this.active = false;
+    this.canvas = null;
+    this.ctx = null;
+    this.dpr = 1;
+    this.easeFunc = (t) => t * (2 - t); // ease-in-out similar ao cursor
+  }
+
+  initCanvas() {
+    if (this.canvas) return this.canvas;
+
+    this.canvas = document.getElementById('status-spark-canvas');
+    if (!this.canvas) return null;
+
+    this.ctx = this.canvas.getContext('2d');
+    this.resize();
+    return this.canvas;
+  }
+
+  resize() {
+    if (!this.canvas) return;
+    const rect = this.canvas.parentElement?.getBoundingClientRect() || { width: 40, height: 40 };
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.canvas.width = Math.floor(rect.width * this.dpr);
+    this.canvas.height = Math.floor(rect.height * this.dpr);
+    this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
   }
 
   trigger() {
     if (this.active) return;
     this.active = true;
     this.emitSparks();
-    setTimeout(() => { this.active = false; }, 800);
+    // Reset after animation completes
+    setTimeout(() => {
+      this.sparks = [];
+      this.active = false;
+    }, 500);
   }
 
   emitSparks() {
-    const SPARK_COUNT = 5;
+    const SPARK_COUNT = 8; // Igual ao cursor
     const ANGLE_SPREAD = (Math.PI * 2) / SPARK_COUNT;
 
+    // Posicionar no centro da bolinha de status
+    const dot = document.querySelector('.avatar-status-dot');
+    if (!dot) return;
+
+    const dotRect = dot.getBoundingClientRect();
+    const canvas = this.initCanvas();
+    if (!canvas) return;
+
+    const ctx = this.ctx;
+    const dpr = this.dpr;
+
+    // Limpar sparks anteriores
+    this.sparks = [];
+
     for (let i = 0; i < SPARK_COUNT; i++) {
-      const angle = i * ANGLE_SPREAD - (Math.PI / 4); // Start pointing outward
+      const angle = (2 * Math.PI * i) / SPARK_COUNT;
       this.sparks.push({
-        x: this.x,
-        y: this.y,
+        x: dotRect.width / 2 / dpr, // centro do dot em coords do canvas
+        y: dotRect.height / 2 / dpr,
         angle,
-        length: 0,
-        endLength: 20,
-        color: this.color,
-        alpha: 1,
-        decay: 0.15
+        startTime: performance.now(),
+        color: this.getStatusColor()
       });
     }
 
     this.animate();
   }
 
+  getStatusColor() {
+    // Pega a cor atual do status dot
+    const dot = document.querySelector('.avatar-status-dot');
+    if (!dot) return '#dbe9ee';
+    return window.getComputedStyle(dot).backgroundColor;
+  }
+
   animate() {
-    const canvas = document.getElementById('status-spark-canvas');
+    const canvas = this.initCanvas();
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(80 * dpr); // Tamanho dobro do avatar area
-    canvas.height = Math.floor(80 * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
+    const ctx = this.ctx;
     const startTime = performance.now();
-    const duration = 600;
+    const DURATION = 400; // Igual ao cursor
+    const SPARK_RADIUS = 15;
+    const SPARK_SIZE = 10;
 
     const animate = (timestamp) => {
       const elapsed = timestamp - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubico
+      if (elapsed >= DURATION) {
+        // Limpar
+        ctx.clearRect(0, 0, canvas.width / this.dpr, canvas.height / this.dpr);
+        this.active = false;
+        this.sparks = [];
+        return;
+      }
 
-      ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+      const progress = elapsed / DURATION;
+      const eased = this.easeFunc(progress); // t * (2 - t)
+      const distance = eased * SPARK_RADIUS;
+      const lineLength = SPARK_SIZE * (1 - eased);
+
+      ctx.clearRect(0, 0, canvas.width / this.dpr, canvas.height / this.dpr);
 
       this.sparks = this.sparks.filter(spark => {
-        spark.length += spark.endLength * (0.1 * (1 - progress));
-        spark.alpha = 1 - progress;
-
         const x1 = spark.x;
         const y1 = spark.y;
-        const x2 = spark.x + Math.cos(spark.angle) * spark.length;
-        const y2 = spark.y + Math.sin(spark.angle) * spark.length;
+        const x2 = spark.x + Math.cos(spark.angle) * distance;
+        const y2 = spark.y + Math.sin(spark.angle) * distance;
 
         ctx.strokeStyle = spark.color;
-        ctx.globalAlpha = spark.alpha;
-        ctx.lineWidth = 2 * spark.alpha;
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.8;
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
         ctx.stroke();
 
-        return spark.alpha > 0.05;
+        return true;
       });
 
-      if (this.sparks.length > 0) {
-        requestAnimationFrame(animate);
-      } else {
-        this.active = false;
-        ctx.globalAlpha = 1;
-      }
+      requestAnimationFrame(animate);
     };
 
     requestAnimationFrame(animate);
@@ -212,10 +254,12 @@ document.addEventListener('DOMContentLoaded', () => {
     right: 2rem;
     pointer-events: none;
     z-index: 1001;
+    width: 40px;
+    height: 40px;
   `;
   document.body.appendChild(sparkCanvas);
 
-  const statusSpark = new StatusSpark(40, 20, statusColor); // centro aproximado do avatar
+  const statusSpark = new StatusSpark();
 
   const colors = {
     online: '#22c55e',
