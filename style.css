@@ -971,6 +971,84 @@ body.preloader-active:not(.preloader-text-active) .lh-mark{opacity:0!important;v
 body.preloader-text-active .lh-mark{pointer-events:none;z-index:10001;}
 @media(max-width:700px){.preloader__content{left:24px;bottom:28px;}.preloader__text{font-size:20px;}}
 
+/* Avatar responsiveness and vertical alignment */
+@media (max-width: 700px) {
+  /* Ajustar header para mobile - já definido no CSS principal */
+  .site-header.pill-nav { top: 12px !important; }
+  
+  /* Avatar adaptativo para mobile */
+  .avatar-demo-root {
+    top: auto !important;
+    bottom: 1rem !important;
+    right: 1rem !important;
+    width: 32px !important;
+    height: 32px !important;
+    position: fixed;
+  }
+
+  .avatar-demo-root:hover .avatar-status-card,
+  .avatar-demo-root:focus-visible .avatar-status-card {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(-8px);
+  }
+
+  .avatar-status-card {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(-16px);
+    z-index: 3000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+    min-width: 360px;
+  }
+  
+  .avatar-demo-root .avatar-demo-img {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  
+  .avatar-demo-root .avatar-status-dot {
+    width: 10px !important;
+    height: 10px !important;
+    bottom: 0 !important;
+  }
+  
+  .avatar-demo-root .avatar-status-dot[title*="online"] {
+    background: #22c55e !important;
+  }
+}
+
+/* Desktop styles for avatar status card */
+@media (min-width: 701px) {
+  .avatar-demo-root {
+    position: fixed;
+  }
+  
+  .avatar-status-card {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(-16px);
+    white-space: nowrap;
+    min-width: 360px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+    z-index: 3000;
+  }
+  
+  .avatar-demo-root:hover .avatar-status-card,
+  .avatar-demo-root:focus-visible .avatar-status-card {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(-8px);
+  }
+}
+
 .logoloop__click-card {
   position: fixed;
   z-index: 100;
