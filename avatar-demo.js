@@ -1,5 +1,7 @@
 ﻿// Avatar Demo - JavaScript puro com Discord Presence em tempo real
-// Com animação de sparkline ao mudar de status (estilo cursor click)
+// Com animação de sparkline ao mudar de status
+
+import ClickSpark from './ClickSpark.js';
 
 function createAvatar(src, alt, fallbackText, status = 'unknown') {
   const avatar = document.createElement('div');
@@ -101,7 +103,7 @@ function createAvatar(src, alt, fallbackText, status = 'unknown') {
   return { avatar, statusDot, statusColor };
 }
 
-// Animação de sparkline ao mudar de status (estilo cursor click)
+// Animação de sparkline ao mudar de status
 class StatusSpark {
   constructor() {
     this.sparks = [];
@@ -109,7 +111,7 @@ class StatusSpark {
     this.canvas = null;
     this.ctx = null;
     this.dpr = 1;
-    this.easeFunc = (t) => t * (2 - t); // ease-in-out similar ao cursor
+    this.easeFunc = (t) => t * (2 - t);
   }
 
   initCanvas() {
@@ -132,22 +134,20 @@ class StatusSpark {
     this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
   }
 
-  trigger() {
+  trigger(x, y, color) {
     if (this.active) return;
     this.active = true;
-    this.emitSparks();
-    // Reset after animation completes
+    this.emitSparks(x, y, color);
     setTimeout(() => {
       this.sparks = [];
       this.active = false;
-    }, 500);
+    }, this.duration);
   }
 
-  emitSparks() {
-    const SPARK_COUNT = 8; // Igual ao cursor
+  emitSparks(x, y, color) {
+    const SPARK_COUNT = 8;
     const ANGLE_SPREAD = (Math.PI * 2) / SPARK_COUNT;
 
-    // Posicionar no centro da bolinha de status
     const dot = document.querySelector('.avatar-status-dot');
     if (!dot) return;
 
@@ -158,17 +158,20 @@ class StatusSpark {
     const ctx = this.ctx;
     const dpr = this.dpr;
 
-    // Limpar sparks anteriores
+    // Ajustar posição para o centro da bolinha
+    const canvasX = dotRect.width / 2 / dpr;
+    const canvasY = dotRect.height / 2 / dpr;
+
     this.sparks = [];
 
     for (let i = 0; i < SPARK_COUNT; i++) {
       const angle = (2 * Math.PI * i) / SPARK_COUNT;
       this.sparks.push({
-        x: dotRect.width / 2 / dpr, // centro do dot em coords do canvas
-        y: dotRect.height / 2 / dpr,
+        x: canvasX,
+        y: canvasY,
         angle,
         startTime: performance.now(),
-        color: this.getStatusColor()
+        color: color || this.getStatusColor()
       });
     }
 
@@ -176,7 +179,6 @@ class StatusSpark {
   }
 
   getStatusColor() {
-    // Pega a cor atual do status dot
     const dot = document.querySelector('.avatar-status-dot');
     if (!dot) return '#dbe9ee';
     return window.getComputedStyle(dot).backgroundColor;
@@ -188,14 +190,11 @@ class StatusSpark {
 
     const ctx = this.ctx;
     const startTime = performance.now();
-    const DURATION = 400; // Igual ao cursor
-    const SPARK_RADIUS = 15;
-    const SPARK_SIZE = 10;
+    const DURATION = 400;
 
     const animate = (timestamp) => {
       const elapsed = timestamp - startTime;
       if (elapsed >= DURATION) {
-        // Limpar
         ctx.clearRect(0, 0, canvas.width / this.dpr, canvas.height / this.dpr);
         this.active = false;
         this.sparks = [];
@@ -203,9 +202,9 @@ class StatusSpark {
       }
 
       const progress = elapsed / DURATION;
-      const eased = this.easeFunc(progress); // t * (2 - t)
-      const distance = eased * SPARK_RADIUS;
-      const lineLength = SPARK_SIZE * (1 - eased);
+      const eased = this.easeFunc(progress);
+      const distance = eased * 15;
+      const lineLength = 10 * (1 - eased);
 
       ctx.clearRect(0, 0, canvas.width / this.dpr, canvas.height / this.dpr);
 
@@ -284,8 +283,8 @@ document.addEventListener('DOMContentLoaded', () => {
       statusDot.style.backgroundColor = colors[status] || colors.unknown;
       statusDot.title = `Discord: ${status}`;
 
-      // Trigger sparkline animation
-      statusSpark.trigger();
+      // Trigger sparkline animation com cor baseada no status
+      statusSpark.trigger(20, 20, colors[status] || colors.unknown);
 
       console.log('Discord status atualizado:', status);
 
