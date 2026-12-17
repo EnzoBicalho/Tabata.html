@@ -986,14 +986,15 @@ body.preloader-text-active .lh-mark{pointer-events:none;z-index:10001;}
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   border-radius: .6rem;
-  padding: 1.2rem 1.4rem;
-  min-width: 220px;
-  max-width: 240px;
+  padding: 2rem 2rem;
+  min-width: 280px;
+  max-width: 340px;
+  min-height: 120px;
   box-shadow: var(--glass-shadow-strong);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.5rem;
   backdrop-filter: blur(10px);
 }
 
@@ -1006,17 +1007,12 @@ body.preloader-text-active .lh-mark{pointer-events:none;z-index:10001;}
 }
 
 .logoloop__card-img {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
   object-fit: contain;
-  filter: brightness(1000%);
+  filter: brightness(0) saturate(100%) invert(47%) sepia(97%) saturate(2700%) hue-rotate(210deg) brightness(1000%) contrast(102%);
   transition: filter 0.3s ease;
-}
-
-/* Classe white garante que a logo fique 100% branca com !important */
-.logoloop__card-img.white {
-  filter: brightness(1000%) !important;
 }
 
 .logoloop__card-name {

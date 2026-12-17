@@ -829,7 +829,7 @@ window.addEventListener("focus", () => { document.title = originalTitle; });
   card.innerHTML = `
     <div class="logoloop__card-inner">
       <div class="logoloop__card-content">
-        <img class="logoloop__card-img" src="" alt="" style="width:32px;height:32px;">
+        <img class="logoloop__card-img" src="" alt="" style="width:16px;height:16px;">
         <span class="logoloop__card-name"></span>
       </div>
       <button class="logoloop__card-close" aria-label="Fechar"><svg viewBox="0 0 24 24" style="width: 100%; height: 100%; stroke: #fff; fill:none;" aria-hidden="true"><path d="M16 16L12 12M12 12L8 8M12 12L16 8M12 12L8 16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -874,15 +874,10 @@ window.addEventListener("focus", () => { document.title = originalTitle; });
       }
       
       function aplicarFiltroBranco() {
-        // Remover qualquer filter anterior
-        cardImg.style.removeProperty("filter");
-        // Aplicar filter brightness 1000% inline com !important
-        // O !important no inline style tem a maior prioridade
-        cardImg.style.cssText += "filter: brightness(1000%) !important;";
-        // Adicionar classe CSS white como backup
-        cardImg.classList.add("white");
-        // Forçar re-paint para aplicar as mudanças
-        void cardImg.offsetWidth;
+        // Garantir que o filtro do CSS seja aplicado após carregar a imagem
+        if (cardImg) {
+          cardImg.style.filter = 'brightness(0) saturate(100%) invert(98%) sepia(1%) saturate(3000%) hue-rotate(180deg) brightness(1000%) contrast(102%)';
+        }
       }
 
       // Posicionar abaixo da logo, com margem de 8px
@@ -939,4 +934,3 @@ window.addEventListener("focus", () => { document.title = originalTitle; });
 })();
 
 /* Full logo loop code starts here */
-
