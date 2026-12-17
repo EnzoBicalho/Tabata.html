@@ -1,5 +1,5 @@
-
-// Avatar Demo - JavaScript puro com Discord Presence em tempo real
+﻿// Avatar Demo - JavaScript puro com Discord Presence em tempo real
+// Com animação de sparkline ao mudar de status
 
 function createAvatar(src, alt, fallbackText, status = 'unknown') {
   const avatar = document.createElement('div');
@@ -81,14 +81,14 @@ function createAvatar(src, alt, fallbackText, status = 'unknown') {
   statusDot.className = 'avatar-status-dot';
 
   statusDot.style.cssText = `
-    width: 10px;
-    height: 10px;
+    width: 14px;
+    height: 14px;
     border-radius: 9999px;
     background: ${statusColor};
     position: absolute;
-    bottom: 2px;
-    right: 2px;
-    border: 2px solid #000000;
+    bottom: -2px;
+    right: -2px;
+    border: 2px solid #030609;
     box-shadow: 0 1px 2px rgba(0,0,0,0.2);
     transition: background-color 0.25s ease;
   `;
@@ -98,27 +98,124 @@ function createAvatar(src, alt, fallbackText, status = 'unknown') {
   avatar.appendChild(fallback);
   avatar.appendChild(statusDot);
 
-  return avatar;
+  return { avatar, statusDot, statusColor };
 }
 
+// Animação de sparkline ao mudar de status
+class StatusSpark {
+  constructor(x, y, color) {
+    this.x = x;
+    this.y = y;
+    this.color = color;
+    this.sparks = [];
+    this.active = false;
+  }
+
+  trigger() {
+    if (this.active) return;
+    this.active = true;
+    this.emitSparks();
+    setTimeout(() => { this.active = false; }, 800);
+  }
+
+  emitSparks() {
+    const SPARK_COUNT = 5;
+    const ANGLE_SPREAD = (Math.PI * 2) / SPARK_COUNT;
+
+    for (let i = 0; i < SPARK_COUNT; i++) {
+      const angle = i * ANGLE_SPREAD - (Math.PI / 4); // Start pointing outward
+      this.sparks.push({
+        x: this.x,
+        y: this.y,
+        angle,
+        length: 0,
+        endLength: 20,
+        color: this.color,
+        alpha: 1,
+        decay: 0.15
+      });
+    }
+
+    this.animate();
+  }
+
+  animate() {
+    const canvas = document.getElementById('status-spark-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(80 * dpr); // Tamanho dobro do avatar area
+    canvas.height = Math.floor(80 * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const startTime = performance.now();
+    const duration = 600;
+
+    const animate = (timestamp) => {
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubico
+
+      ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+
+      this.sparks = this.sparks.filter(spark => {
+        spark.length += spark.endLength * (0.1 * (1 - progress));
+        spark.alpha = 1 - progress;
+
+        const x1 = spark.x;
+        const y1 = spark.y;
+        const x2 = spark.x + Math.cos(spark.angle) * spark.length;
+        const y2 = spark.y + Math.sin(spark.angle) * spark.length;
+
+        ctx.strokeStyle = spark.color;
+        ctx.globalAlpha = spark.alpha;
+        ctx.lineWidth = 2 * spark.alpha;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        return spark.alpha > 0.05;
+      });
+
+      if (this.sparks.length > 0) {
+        requestAnimationFrame(animate);
+      } else {
+        this.active = false;
+        ctx.globalAlpha = 1;
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }
+}
 
 // Inicialização
 document.addEventListener('DOMContentLoaded', () => {
-  const avatarSrc = 'https://i.pinimg.com/736x/47/55/7b/47557b6b22690742b5dad865205dc3de.jpg';
-  const avatarAlt = '@shadcn';
-  const avatarFallback = 'CN';
-
-  const avatar = createAvatar(
-    avatarSrc,
-    avatarAlt,
-    avatarFallback,
+  const { avatar, statusDot, statusColor } = createAvatar(
+    'https://i.pinimg.com/736x/47/55/7b/47557b6b22690742b5dad865205dc3de.jpg',
+    '@shadcn',
+    'CN',
     'unknown'
   );
 
   document.body.style.position = 'relative';
   document.body.appendChild(avatar);
 
-  const statusDot = avatar.querySelector('.avatar-status-dot');
+  // Canvas para animação de sparkline do status
+  const sparkCanvas = document.createElement('canvas');
+  sparkCanvas.id = 'status-spark-canvas';
+  sparkCanvas.style.cssText = `
+    position: fixed;
+    top: 1rem;
+    right: 2rem;
+    pointer-events: none;
+    z-index: 1001;
+  `;
+  document.body.appendChild(sparkCanvas);
+
+  const statusSpark = new StatusSpark(40, 20, statusColor); // centro aproximado do avatar
 
   const colors = {
     online: '#22c55e',
@@ -137,13 +234,14 @@ document.addEventListener('DOMContentLoaded', () => {
   events.addEventListener('presence', (event) => {
     try {
       const data = JSON.parse(event.data);
-
       const status = data.status;
 
-      statusDot.style.backgroundColor =
-        colors[status] || colors.unknown;
-
+      // Atualiza cor do status dot
+      statusDot.style.backgroundColor = colors[status] || colors.unknown;
       statusDot.title = `Discord: ${status}`;
+
+      // Trigger sparkline animation
+      statusSpark.trigger();
 
       console.log('Discord status atualizado:', status);
 
