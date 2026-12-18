@@ -59,8 +59,8 @@ function showStatusToast(status) {
     toast.addEventListener("animationend", () => toast.remove(), { once: true });
   };
 
-  // Auto-remove after 5 seconds
-  const timer = setTimeout(dismiss, 5000);
+  // Auto-remove after 2 seconds
+  const timer = setTimeout(dismiss, 2000);
 
   // Close on button click
   toast.querySelector(".status-toast-close")?.addEventListener("click", () => {
