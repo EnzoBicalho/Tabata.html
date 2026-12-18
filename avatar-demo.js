@@ -17,6 +17,54 @@ function hideCard(card) {
   card.style.transform = '';
 }
 
+function showStatusToast(status) {
+  // Remove any existing toast
+  const existing = document.querySelector(".status-toast");
+  if (existing) existing.remove();
+
+  const msg = statusLabels[status] || 'Indisponível';
+  const emoji = status === 'online' ? '🟢' : status === 'idle' ? '🟡' : status === 'dnd' ? '🔴' : '⚪';
+  const color = statusColors[status] || '#6b7280';
+
+  const toast = document.createElement("div");
+  toast.className = "status-toast";
+  toast.setAttribute("aria-live", "polite");
+  toast.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="width: 12px; height: 12px; border-radius: 9999px; background: ${color}; flex-shrink: 0;"></span>
+      <span>${emoji} ${msg}</span>
+    </div>
+    <button class="status-toast-close" aria-label="Fechar" style="margin-left:auto;background:none;border:none;color:currentColor;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  `;
+  document.body.appendChild(toast);
+
+  const dismiss = () => {
+    toast.classList.add("is-exiting");
+    toast.addEventListener("animationend", () => toast.remove(), { once: true });
+  };
+
+  // Auto-remove after 5 seconds
+  const timer = setTimeout(dismiss, 5000);
+
+  // Close on button click
+  toast.querySelector(".status-toast-close")?.addEventListener("click", () => {
+    clearTimeout(timer);
+    dismiss();
+  });
+
+  // Remove on escape key
+  const escHandler = (e) => {
+    if (e.key === "Escape") {
+      clearTimeout(timer);
+      dismiss();
+      document.removeEventListener("keydown", escHandler);
+    }
+  };
+  document.addEventListener("keydown", escHandler);
+}
+
 function createAvatar(src, alt, fallbackText, status = 'unknown') {
   const avatar = document.createElement('div');
 
@@ -53,7 +101,6 @@ function createAvatar(src, alt, fallbackText, status = 'unknown') {
     font-weight: 500;
     height: 40px;
     border-radius: 9999px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     pointer-events: none;
     min-width: 260px;
   `;
@@ -215,7 +262,22 @@ document.addEventListener('DOMContentLoaded', () => {
     unknown: 'Indisponível'
   };
 
-  // Conexão em tempo real com o backend
+  // Status colors mapping
+const statusColors = {
+  online: '#22c55e',
+  idle: '#facc15',
+  dnd: '#ef4444',
+  offline: '#6b7280'
+};
+
+const statusLabels = {
+  online: 'Online',
+  idle: 'Ausente',
+  dnd: 'Não Perturbe',
+  offline: 'Offline'
+};
+
+// Conexão em tempo real com o backend
   const events = new EventSource(
     'https://tabatahtml-production.up.railway.app/events'
   );
@@ -240,6 +302,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cardStatusText) {
         cardStatusText.textContent = statusNames[status] || statusNames.unknown;
       }
+
+      // Mostrar toast de status
+      showStatusToast(status);
 
       console.log('Discord status atualizado:', status);
 
