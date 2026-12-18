@@ -14,13 +14,16 @@ const statusColors = {
   offline: '#6b7280'
 };
 
-// Status labels without emojis - only text
+// Status labels - sem emojis, apenas texto
 const statusLabels = {
   online: 'Online',
   idle: 'Ausente',
   dnd: 'Não Perturbe',
   offline: 'Offline'
 };
+
+// Controle para evitar toast na recarga inicial
+let isFirstUpdate = true;
 
 function showCard(card) {
   card.style.opacity = '1';
@@ -43,7 +46,15 @@ function showStatusToast(status) {
     existing.addEventListener("animationend", () => existing.remove(), { once: true });
   }
 
+  // Formato: "Enzo Bicalho esta" + status, com emoji na direita
+  const emojiMap = {
+    online: '🟢',
+    idle: '🟡',
+    dnd: '🔴',
+    offline: '⚪'
+  };
   const msg = statusLabels[status] || 'Indisponível';
+  const emoji = emojiMap[status] || '';
   const color = statusColors[status] || '#6b7280';
 
   const toast = document.createElement("div");
@@ -51,8 +62,8 @@ function showStatusToast(status) {
   toast.setAttribute("aria-live", "polite");
   toast.innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;">
-      <span style="width: 12px; height: 12px; border-radius: 9999px; background: ${color}; flex-shrink: 0;"></span>
-      <span>${msg}</span>
+      <span>Enzo Bicalho esta</span>
+      <span style="color: ${color}; font-weight: bold;">${emoji} ${msg}</span>
     </div>
     <button class="status-toast-close" aria-label="Fechar" style="margin-left:auto;background:none;border:none;color:currentColor;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -332,13 +343,15 @@ const statusLabels = {
         cardStatusText.textContent = statusNames[status] || statusNames.unknown;
       }
 
-      // Mostrar toast APENAS quando o status mudar via SSE
-      // Na primeira atualização (lastToastStatus é null), mostra o toast
-      // Em atualizações seguintes, só mostra se o status realmente mudou
-      if (lastToastStatus === null) {
+      // Mostrar toast APENAS após a primeira atualização SSE
+      // Evita aparecer na recarga da página
+      if (isFirstUpdate) {
+        isFirstUpdate = false;
+        // Primeiro toast pode aparecer (após conexão estabelecida)
         showStatusToast(status);
         lastToastStatus = status;
       } else if (status !== lastToastStatus) {
+        // Atualizações seguintes: só mostra se status realmente mudou
         showStatusToast(status);
         lastToastStatus = status;
       }
