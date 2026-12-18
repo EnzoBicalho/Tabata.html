@@ -1158,6 +1158,7 @@ body.preloader-text-active .lh-mark{pointer-events:none;z-index:10001;}
   to { opacity: 0; transform: translateY(24px) scale(0.96); }
 }
 .status-toast { animation: toast-in 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.status-toast.is-exiting { animation: toast-out 0.3s cubic-bezier(0.55, 0, 0.68, 0.19) forwards; }
 .language-toast { animation: toast-in 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .language-toast.is-exiting { animation: toast-out 0.3s cubic-bezier(0.55, 0, 0.68, 0.19) forwards; }
 /* Language change toast */

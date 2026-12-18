@@ -4,6 +4,7 @@
 
 let currentStatus = 'unknown';
 let lastToastStatus = null;
+let toastTimer = null;
 
 const statusColors = {
   online: '#22c55e',
@@ -33,9 +34,12 @@ function hideCard(card) {
 }
 
 function showStatusToast(status) {
-  // Remove any existing toast
+  // Remove any existing toast first
   const existing = document.querySelector(".status-toast");
-  if (existing) existing.remove();
+  if (existing) {
+    existing.classList.add("is-exiting");
+    existing.addEventListener("animationend", () => existing.remove(), { once: true });
+  }
 
   const msg = statusLabels[status] || 'Indisponível';
   const emoji = status === 'online' ? '🟢' : status === 'idle' ? '🟡' : status === 'dnd' ? '🔴' : '⚪';
@@ -55,29 +59,38 @@ function showStatusToast(status) {
   `;
   document.body.appendChild(toast);
 
-  const dismiss = () => {
-    toast.classList.add("is-exiting");
-    toast.addEventListener("animationend", () => toast.remove(), { once: true });
-  };
+  // Clear any existing timer
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = null;
 
   // Auto-remove after 2 seconds
-  const timer = setTimeout(dismiss, 2000);
+  toastTimer = setTimeout(() => {
+    toast.classList.add("is-exiting");
+    toast.addEventListener("animationend", () => toast.remove(), { once: true });
+  }, 2000);
 
   // Close on button click
   toast.querySelector(".status-toast-close")?.addEventListener("click", () => {
-    clearTimeout(timer);
-    dismiss();
+    clearTimeout(toastTimer);
+    toastTimer = null;
+    toast.classList.add("is-exiting");
+    toast.addEventListener("animationend", () => toast.remove(), { once: true });
   });
 
   // Remove on escape key
   const escHandler = (e) => {
     if (e.key === "Escape") {
-      clearTimeout(timer);
-      dismiss();
+      clearTimeout(toastTimer);
+      toastTimer = null;
+      toast.classList.add("is-exiting");
+      toast.addEventListener("animationend", () => toast.remove(), { once: true });
       document.removeEventListener("keydown", escHandler);
     }
   };
   document.addEventListener("keydown", escHandler);
+
+  // Update tracker AFTER showing toast
+  lastToastStatus = status;
 }
 
 function createAvatar(src, alt, fallbackText, status = 'unknown') {
