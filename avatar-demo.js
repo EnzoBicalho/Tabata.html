@@ -3,6 +3,7 @@
 // Melhorado com responsividade, alinhamento e card de status
 
 let currentStatus = 'unknown';
+let lastToastStatus = null;
 
 const statusColors = {
   online: '#22c55e',
@@ -317,8 +318,11 @@ const statusLabels = {
         cardStatusText.textContent = statusNames[status] || statusNames.unknown;
       }
 
-      // Mostrar toast de status
-      showStatusToast(status);
+      // Mostrar toast APENAS se o status mudar (e não seja o mesmo do toast anterior)
+      if (status !== lastToastStatus) {
+        showStatusToast(status);
+        lastToastStatus = status;
+      }
 
       console.log('Discord status atualizado:', status);
 
