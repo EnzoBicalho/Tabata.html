@@ -4,6 +4,20 @@
 
 let currentStatus = 'unknown';
 
+const statusColors = {
+  online: '#22c55e',
+  idle: '#facc15',
+  dnd: '#ef4444',
+  offline: '#6b7280'
+};
+
+const statusLabels = {
+  online: 'Online',
+  idle: 'Ausente',
+  dnd: 'Não Perturbe',
+  offline: 'Offline'
+};
+
 function showCard(card) {
   card.style.opacity = '1';
   card.style.visibility = 'visible';
