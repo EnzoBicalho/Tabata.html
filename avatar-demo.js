@@ -4,6 +4,7 @@
 
 let currentStatus = 'unknown';
 let lastToastStatus = null;
+let toastAlreadyShown = false; // Controla se o toast já apareceu (evita aparecer na recarga)
 let toastTimer = null;
 
 const statusColors = {
@@ -13,6 +14,7 @@ const statusColors = {
   offline: '#6b7280'
 };
 
+// Status labels without emojis - only text
 const statusLabels = {
   online: 'Online',
   idle: 'Ausente',
@@ -42,7 +44,6 @@ function showStatusToast(status) {
   }
 
   const msg = statusLabels[status] || 'Indisponível';
-  const emoji = status === 'online' ? '🟢' : status === 'idle' ? '🟡' : status === 'dnd' ? '🔴' : '⚪';
   const color = statusColors[status] || '#6b7280';
 
   const toast = document.createElement("div");
@@ -51,7 +52,7 @@ function showStatusToast(status) {
   toast.innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;">
       <span style="width: 12px; height: 12px; border-radius: 9999px; background: ${color}; flex-shrink: 0;"></span>
-      <span>${emoji} ${msg}</span>
+      <span>${msg}</span>
     </div>
     <button class="status-toast-close" aria-label="Fechar" style="margin-left:auto;background:none;border:none;color:currentColor;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -331,8 +332,9 @@ const statusLabels = {
         cardStatusText.textContent = statusNames[status] || statusNames.unknown;
       }
 
-      // Mostrar toast APENAS se o status mudar (e não seja o mesmo do toast anterior)
-      if (status !== lastToastStatus) {
+      // Mostrar toast APENAS quando o status mudar via SSE
+      // Evita aparecer na recarga da página (quando lastToastStatus é null inicialmente)
+      if (lastToastStatus !== null && status !== lastToastStatus) {
         showStatusToast(status);
         lastToastStatus = status;
       }
