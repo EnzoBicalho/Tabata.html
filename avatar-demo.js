@@ -333,8 +333,12 @@ const statusLabels = {
       }
 
       // Mostrar toast APENAS quando o status mudar via SSE
-      // Evita aparecer na recarga da página (quando lastToastStatus é null inicialmente)
-      if (lastToastStatus !== null && status !== lastToastStatus) {
+      // Na primeira atualização (lastToastStatus é null), mostra o toast
+      // Em atualizações seguintes, só mostra se o status realmente mudou
+      if (lastToastStatus === null) {
+        showStatusToast(status);
+        lastToastStatus = status;
+      } else if (status !== lastToastStatus) {
         showStatusToast(status);
         lastToastStatus = status;
       }
