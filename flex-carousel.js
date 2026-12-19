@@ -203,6 +203,9 @@ export function createFlexCarousel(container,items,options={}){
   const settingsRef={current:{...BEND_PRESETS.liquid,intro:'rise',cardHeight:.52,gap:18,radius:10,fit:'natural',squeeze:.2,focusOnClick:true,autoplay:false,interval:4,captureWheel:false,...options}};
   const itemsRef={current:items},engineRef={current:null},callbacksRef={current:{}};
   let active=0,revealed=false,focusOpen=false;
+  // Audio elements for project focus sounds
+  const projectFocusAudio = new Audio('/assets/Audios/PROJETOFOCUS.ogg');
+  const projectFocusDownAudio = new Audio('/assets/Audios/PROJETOFOCUSDOWN.ogg');
   container.style.setProperty('--flex-carousel-half',settingsRef.current.cardHeight*50+'%');
   const caption=document.createElement('div');caption.className='flex-carousel__caption';caption.hidden=true;
   const title=document.createElement('span');title.className='flex-carousel__title';
@@ -500,6 +503,9 @@ export function createFlexCarousel(container,items,options={}){
       focus.index = index;
       focus.pending = -1;
       focus.target = 1;
+      // Play project focus sound
+      projectFocusAudio.currentTime = 0;
+      projectFocusAudio.play().catch(() => {/* autoplay blocked, ignore */});
       setFocusOpen(true);
       dirty = true;
       start();
@@ -509,6 +515,9 @@ export function createFlexCarousel(container,items,options={}){
       focus.pending = -1;
       if (focus.target === 0) return false;
       focus.target = 0;
+      // Play project focus down sound
+      projectFocusDownAudio.currentTime = 0;
+      projectFocusDownAudio.play().catch(() => {/* autoplay blocked, ignore */});
       setFocusOpen(false);
       dirty = true;
       start();

@@ -14,6 +14,20 @@ const statusColors = {
   offline: '#6b7280'
 };
 
+// Audio state management for toast sounds
+let statusAudioUpActive = false;
+let statusAudioDownActive = false;
+
+// Audio elements for toast sounds
+const statusAudioUp = new Audio('/assets/Audios/NotificacaoUP.ogg');
+const statusAudioDown = new Audio('/assets/Audios/NotificacaoDOWN.ogg');
+
+statusAudioUp.onended = () => { statusAudioUpActive = false; };
+statusAudioDown.onended = () => { statusAudioDownActive = false; }
+
+// Track current timeout ID to cancel it when new toast appears
+let statusToastTimeoutId = null;
+
 // Status labels - sem emojis, apenas texto
 const statusLabels = {
   online: 'Online',
@@ -39,12 +53,23 @@ function hideCard(card) {
 }
 
 function showStatusToast(status) {
-  // Remove any existing toast first
+  // Remove any existing toast first AND cancel its pending timeout
   const existing = document.querySelector(".status-toast");
   if (existing) {
+    if (statusToastTimeoutId) {
+      clearTimeout(statusToastTimeoutId);
+      statusToastTimeoutId = null;
+    }
+    // Mark down sound as about to play for existing toast removal
+    statusAudioDownActive = true;
     existing.classList.add("is-exiting");
     existing.addEventListener("animationend", () => existing.remove(), { once: true });
   }
+
+  // Reset UP audio state for new toast (UP restarts on each appearance)
+  statusAudioUpActive = false;
+// DOWN audio state persists across toasts
+  // to ensure DOWN sound plays on last dismissal regardless of rapid clicks
 
   // Formato: "Enzo Bicalho esta" + status, com emoji na direita
   const msg = statusLabels[status] || 'Indisponível';
@@ -64,31 +89,56 @@ function showStatusToast(status) {
   `;
   document.body.appendChild(toast);
 
+  // Play notification up sound when toast appears (restarts immediately)
+  // Reset currentTime to 0 to restart without pause, ensuring no delay between rapid clicks
+  statusAudioUp.currentTime = 0;
+  statusAudioUp.play().catch(() => {/* autoplay blocked, ignore */});
+  statusAudioUpActive = true;
+
   // Clear any existing timer
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = null;
 
-  // Auto-remove after 2 seconds
-  toastTimer = setTimeout(() => {
+  // Auto-remove after 2 seconds - play down sound if still active
+  // Store timeout ID to cancel when new toast appears
+  statusToastTimeoutId = setTimeout(() => {
+    if (statusAudioDownActive) {
+      statusAudioDown.play().catch(() => {/* autoplay blocked, ignore */});
+      statusAudioDownActive = false;
+    }
     toast.classList.add("is-exiting");
     toast.addEventListener("animationend", () => toast.remove(), { once: true });
   }, 2000);
 
   // Close on button click
   toast.querySelector(".status-toast-close")?.addEventListener("click", () => {
-    clearTimeout(toastTimer);
-    toastTimer = null;
+    // Mark down sound as about to play
+    statusAudioDownActive = true;
+    // Play down sound if active
+    if (statusAudioDownActive) {
+      statusAudioDown.play().catch(() => {/* autoplay blocked, ignore */});
+      statusAudioDownActive = false;
+    }
     toast.classList.add("is-exiting");
     toast.addEventListener("animationend", () => toast.remove(), { once: true });
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = null;
   });
 
   // Remove on escape key
   const escHandler = (e) => {
     if (e.key === "Escape") {
-      clearTimeout(toastTimer);
-      toastTimer = null;
+      // Mark down sound as about to play
+      statusAudioDownActive = true;
+      // Play down sound if active
+      if (statusAudioDownActive) {
+        statusAudioDown.play().catch(() => {/* autoplay blocked, ignore */});
+        statusAudioDownActive = false;
+      }
       toast.classList.add("is-exiting");
       toast.addEventListener("animationend", () => toast.remove(), { once: true });
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = null;
       document.removeEventListener("keydown", escHandler);
     }
   };

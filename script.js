@@ -189,10 +189,35 @@ function applyLanguage(language) {
   document.dispatchEvent(new CustomEvent("portfolio-language-change", { detail: { language: activeLanguage } }));
 }
 
+// Audio state management for toast sounds
+let languageAudioUpActive = false;
+let languageAudioDownActive = false;
+
+// Audio elements for toast sounds
+const languageAudioUp = new Audio('/assets/Audios/NotificacaoUP.ogg');
+const languageAudioDown = new Audio('/assets/Audios/NotificacaoDOWN.ogg');
+
+// Audio element for dot click sound
+const dotAudio = new Audio('/assets/Audios/dot.ogg');
+
+languageAudioUp.onended = () => { languageAudioUpActive = false; };
+languageAudioDown.onended = () => { languageAudioDownActive = false; }
+
+// Track current timeout ID to cancel it when new toast appears
+let languageToastTimeoutId = null;
+
 function showLanguageChangeToast(language) {
-  // Remove any existing toast
+  // Remove any existing toast AND cancel its pending timeout
   const existing = document.querySelector(".language-toast");
-  if (existing) existing.remove();
+  if (existing) {
+    if (languageToastTimeoutId) {
+      clearTimeout(languageToastTimeoutId);
+      languageToastTimeoutId = null;
+    }
+    existing.remove();
+  }
+  // languageAudioDownActive persists across toasts
+  // to ensure DOWN sound plays on last dismissal regardless of rapid clicks
 
   const msg = language === "en" ? "Language changed to English 🇺🇸" : "Idioma alterado para português 🇧🇷";
 
@@ -211,17 +236,34 @@ function showLanguageChangeToast(language) {
   `;
   document.body.appendChild(toast);
 
+  // Play notification up sound when toast appears (restarts immediately)
+  // Reset currentTime to 0 to restart without pause, ensuring no delay between rapid clicks
+  languageAudioUp.currentTime = 0;
+  languageAudioUp.play().catch(() => {/* autoplay blocked, ignore */});
+  languageAudioUpActive = true;
+
   const dismiss = () => {
+    // Play notification down sound when toast disappears (only if still active)
+    if (languageAudioDownActive) {
+      languageAudioDown.play().catch(() => {/* autoplay blocked, ignore */});
+      languageAudioDownActive = false;
+    }
     toast.classList.add("is-exiting");
     toast.addEventListener("animationend", () => toast.remove(), { once: true });
   };
 
-  // Auto-remove after 5 seconds
-  const timer = setTimeout(dismiss, 5000);
+  // Auto-remove after 5 seconds - mark down sound as about to play
+  // Store timeout ID to cancel when new toast appears
+  languageToastTimeoutId = setTimeout(() => {
+    languageAudioDownActive = true;
+    dismiss();
+  }, 5000);
 
   // Close on button click
   toast.querySelector(".language-toast-close")?.addEventListener("click", () => {
     clearTimeout(timer);
+    // Mark down sound as about to play
+    languageAudioDownActive = true;
     dismiss();
   });
 
@@ -229,6 +271,8 @@ function showLanguageChangeToast(language) {
   const escHandler = (e) => {
     if (e.key === "Escape") {
       clearTimeout(timer);
+      // Mark down sound as about to play
+      languageAudioDownActive = true;
       dismiss();
       document.removeEventListener("keydown", escHandler);
     }
@@ -483,6 +527,12 @@ const redirectIfMissing = async (target) => {
   }
 };
 document.addEventListener("click", (event) => {
+  // Play dot click sound on left mouse button first
+  if (event.button === 0) {
+    dotAudio.currentTime = 0;
+    dotAudio.play().catch(() => {/* autoplay blocked, ignore */});
+  }
+  
   const anchor = event.target.closest("a[href]");
   if (!anchor) return;
   const href = anchor.getAttribute("href");

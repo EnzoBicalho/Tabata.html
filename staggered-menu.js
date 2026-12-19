@@ -6,6 +6,9 @@ export function initStaggeredMenu({gsap,lenis,reduceMotion}){
  const position='right',panel=panelRef.current,layers=preLayerElsRef.current,icon=button.querySelector('.sm-icon'),inner=button.querySelector('.sm-toggle-textInner');
  let open=false,iconTween,textTween,priorOverflow='';
  const main=document.querySelector('main');
+ // Audio element for menu open sound
+ const menuAudio = new Audio('/assets/Audios/MenuABERTO.ogg');
+ menuAudio.oncanplaythrough = () => {}; // Preload marker
  gsap.set([panel,...layers],{xPercent:100,opacity:1});gsap.set(root.querySelector('.sm-prelayers'),{opacity:1});
  gsap.set(button.querySelector('.sm-icon-line-v'),{rotate:90});panel.inert=true;
  const buildOpenTimeline=()=>{
@@ -134,6 +137,10 @@ export function initStaggeredMenu({gsap,lenis,reduceMotion}){
   root.toggleAttribute('data-open',open);document.body.classList.toggle('staggered-menu-open',open);panel.setAttribute('aria-hidden',String(!open));panel.inert=!open;main.inert=open;
   animateButton(open);
   if(open){
+   // Play menu open sound
+   menuAudio.currentTime = 0;
+   menuAudio.play().catch(() => {/* autoplay blocked, ignore */});
+   
    priorOverflow=document.body.style.overflow;document.body.style.overflow='hidden';lenis.stop();root.classList.add('is-visible');
    const tl=buildOpenTimeline();if(reduceMotion)tl.progress(1);else tl.play(0);
   }else{
