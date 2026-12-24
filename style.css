@@ -1,4 +1,4 @@
-@font-face{font-family:'Tempting';src:url('assets/fonts/tempting/Tempting%20-%20PERSONAL%20USE%20ONLY.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap;}
+﻿@font-face{font-family:'Tempting';src:url('assets/fonts/tempting/Tempting%20-%20PERSONAL%20USE%20ONLY.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Tempting';src:url('assets/fonts/tempting/Tempting%20-%20PERSONAL%20USE%20ONLY.otf') format('opentype');font-weight:400;font-style:italic;font-display:swap;}
 :root { --page-bg:#030609; --ink:#dbe9ee; --deep:#4f6d7a; --blue:#4a6fa5; --blue-light:#4f83a7; --ice:var(--page-bg); --mist:#4f6d7a; --line:rgba(192,214,223,.25); --purple:#4a6fa5; --mono:"Inter",sans-serif; --sans:"Inter",sans-serif; --display:"Tempting",serif; --grotesk:"Inter",sans-serif; --glass-bg:var(--page-bg); --glass-border:rgba(192,214,223,.35); --glass-highlight:rgba(219,233,238,.16); --glass-shadow:rgba(2, 2, 2, .45); --glass-shadow-strong:rgba(2, 2, 2, .6); }
 
@@ -129,7 +129,7 @@ body.preloader-active {
   overflow: hidden;
   touch-action: none;
 }
-/* Overlay escuro para legibilidade do texto sobre o vídeo */
+/* Overlay escuro para legibilidade do texto sobre o vÃ­deo */
 .hero::before {
   content: "";
   position: absolute;
@@ -223,7 +223,7 @@ main { position:relative; z-index:1; }
 }
 .round-link { display:flex; align-items:center; justify-content:space-between; width:7.2rem; height:7.2rem; padding:1rem; border:1px solid rgba(255,255,255,.24); border-radius:50%; background:rgba(0,0,0,.08); backdrop-filter:blur(8px); font:300 .56rem/1.35 var(--mono); transition:.35s ease;  }.round-link:hover { color:#dbe9ee; background:rgba(0,0,0,.08); transform:rotate(12deg); }.round-link i{ font-size:1.15rem; font-style:normal; }
 
-/* AI Skills - aparecem na segunda metade (final do hero, ancorado no último frame) */
+/* AI Skills - aparecem na segunda metade (final do hero, ancorado no Ãºltimo frame) */
 .hero__ai-skills {
   position: absolute;
   bottom: 38%; /* ~20% mais alto */
@@ -244,7 +244,7 @@ main { position:relative; z-index:1; }
 .hero__ai-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8rem; /* mais distância entre os lados */
+  gap: 8rem; /* mais distÃ¢ncia entre os lados */
   max-width: 1400px; /* container maior */
   margin: 0 auto;
   align-items: start;
@@ -255,7 +255,7 @@ main { position:relative; z-index:1; }
   letter-spacing: -0.03em;
   color: #ffffff;
   margin-bottom: 3rem;
-  margin-top: -4rem; /* mais alto para não cobrir a cabeça do robô */
+  margin-top: -4rem; /* mais alto para nÃ£o cobrir a cabeÃ§a do robÃ´ */
   text-transform: uppercase;
   text-align: center;
   line-height: 1.1;
@@ -273,7 +273,7 @@ main { position:relative; z-index:1; }
   -webkit-font-smoothing: antialiased;
   color: #2d5a8a !important; /* azul escuro */
 }
-.hero__ai-col { display: flex; flex-direction: column; gap: 3rem; } /* itens mais espaçados */
+.hero__ai-col { display: flex; flex-direction: column; gap: 3rem; } /* itens mais espaÃ§ados */
 .hero__ai-col--left { text-align: left; }
 .hero__ai-col--right { text-align: left; }
 .hero__ai-list {
@@ -291,7 +291,7 @@ main { position:relative; z-index:1; }
   opacity: 0;
   transform: translateX(-30px);
   transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  width: max-content; /* largura apenas do conteúdo */
+  width: max-content; /* largura apenas do conteÃºdo */
 }
 .hero__ai-col--left .hero__ai-list li { align-self: flex-start; }
 .hero__ai-col--right .hero__ai-list li { align-self: flex-end; }
@@ -368,7 +368,7 @@ main { position:relative; z-index:1; }
   justify-content: flex-end;
 }
 .hero__ai-col--right .hero__ai-head .hero__ai-icon {
-  order: 1; /* ícone depois do texto */
+  order: 1; /* Ã­cone depois do texto */
   margin-left: 0.75rem;
   margin-right: 0;
 }
@@ -542,7 +542,7 @@ body.world-opened .site-header { color:#dbe9ee; border-color:rgba(255,255,255,.4
 .cloud-image { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
 .cloud-image[src] { background:transparent; }
 
-/* Canvas do efeito de faíscas no clique (ClickSpark) */
+/* Canvas do efeito de faÃ­scas no clique (ClickSpark) */
 .click-spark { position:fixed; inset:0; width:100vw; height:100vh; z-index:110; pointer-events:none; }
 
 /* ============================================================
@@ -553,8 +553,8 @@ body.world-opened .site-header { color:#dbe9ee; border-color:rgba(255,255,255,.4
 .gradual-blur-inner { position:relative; width:100%; height:100%; }
 .gradual-blur-inner > div { position:absolute; inset:0; }
 
-/* Camadas com máscara em leque (de transparente → preto → transparente)
-   e backdrop-filter crescente, curva ease-out, direção "to top". */
+/* Camadas com mÃ¡scara em leque (de transparente â†’ preto â†’ transparente)
+   e backdrop-filter crescente, curva ease-out, direÃ§Ã£o "to top". */
 .gradual-blur-inner > div:nth-child(1) {
   -webkit-mask-image:linear-gradient(to top, transparent 0%, black 20%, black 40%, transparent 60%);
   mask-image:linear-gradient(to top, transparent 0%, black 20%, black 40%, transparent 60%);
@@ -728,16 +728,16 @@ body.world-opened .site-menu a { border-color:rgba(192,214,223,.16); }
 .liquid-glass-filter{ position:absolute; top:0; left:0; inset:0; width:100%; height:100%; opacity:0; pointer-events:none; z-index:-1; }.liquid-glass{ box-shadow:inset 0 0 2px 1px rgba(255,255,255,.28),inset 0 0 10px 4px rgba(255,255,255,.1),inset 0 0 0 .5px rgba(255,255,255,.12),0 .9rem 2.4rem rgba(2, 2, 2, .45); }
 
 /* Barra de progresso de scroll */
-.scroll-progress { position:fixed; top:0; left:0; right:0; height:2px; z-index:30; transform:scaleX(0); transform-origin:0 50%; background:linear-gradient(90deg,#0003f3,#06B6D4,#7C3AED); box-shadow:0 0 8px rgba(6,182,212,.5); pointer-events:none; }
+.scroll-progress { position:fixed; top:0; left:0; right:0; height:2px; z-index:9999; transform:scaleX(0); transform-origin:0 50%; background-color: #0003f3; pointer-events:none; }
 
 /* Tilt 3D nos cards de projeto */
 .project-list { perspective:1200px; }
 .project { transform-style:preserve-3d; will-change:transform; }
 
-/* Reveal em máscara do título do hero */
+/* Reveal em mÃ¡scara do tÃ­tulo do hero */
 .hero__title-wrap { padding-bottom:.08em; }
 
-/* Float suave das estrelas das órbitas */
+/* Float suave das estrelas das Ã³rbitas */
 .about__orbits span { animation:orbit-float 4s ease-in-out infinite; will-change:transform; }
 .about__orbits span:nth-child(2) { animation-delay:.7s; }
 .about__orbits span:nth-child(3) { animation-delay:1.4s; }
@@ -757,40 +757,43 @@ body.world-opened .site-menu a { border-color:rgba(192,214,223,.16); }
 .hero:hover .hero__glow { opacity:1; }
 
 /* ============================================================
-   Card de contato — botão + modal (paleta fria do site)
+   Card de contato â€” botÃ£o + modal (paleta fria do site)
    ============================================================ */
-.contact__cta { position:relative; z-index:2; align-self:center; display:flex; justify-content:center; margin-bottom:3rem; }
+.contact__cta { position:relative; z-index:2; align-self:center; display:flex; justify-content:center; margin-bottom:0 !important; }
 
 .cssbuttons-io-button {
-  background:linear-gradient(135deg,#0096C7,#0077B6 55%,#023E8A);
-  color:#f4fbff;
+  background:#0c131eb3;
+  margin-top: -100px;
+  color:#dbe9ee;
   font-family:"Inter",var(--mono);
   padding:0.35em;
   padding-left:1.2em;
   font-size:clamp(.85rem,2.2vw,1.05rem);
   font-weight:500;
   border-radius:0.9em;
-  border:1px solid rgba(192,214,223,.35);
+  border:1px solid #6c7d8f40;
   letter-spacing:0.08em;
   display:flex;
   align-items:center;
-  box-shadow:inset 0 0 1.6em -0.6em rgba(2,62,138,.85),0 .9rem 2.4rem rgba(0,119,182,.35);
   overflow:hidden;
   position:relative;
   height:2.8em;
   padding-right:3.3em;
   cursor:pointer;
-  transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease,border-color .3s ease;
+  transition:transform .3s cubic-bezier(.16,1,.3,1);
 }
 
 .cssbuttons-io-button:hover {
   transform:translateY(-2px);
-  border-color:rgba(192,214,223,.6);
-  box-shadow:inset 0 0 1.6em -0.6em rgba(2,62,138,.85),0 1.2rem 3rem rgba(0,119,182,.45);
+}
+
+.cssbuttons-io-button:focus-visible {
+  outline: 2px solid #dbe9ee;
+  outline-offset: 2px;
 }
 
 .cssbuttons-io-button .icon {
-  background:linear-gradient(135deg,#dbe9ee,#c0d6df);
+  background-color: #0077B6;
   margin-left:1em;
   position:absolute;
   display:flex;
@@ -799,7 +802,6 @@ body.world-opened .site-menu a { border-color:rgba(192,214,223,.16); }
   height:2.2em;
   width:2.2em;
   border-radius:0.7em;
-  box-shadow:0.1em 0.1em 0.6em 0.2em rgba(0,119,182,.55);
   right:0.3em;
   transition:all 0.3s;
 }
@@ -811,7 +813,7 @@ body.world-opened .site-menu a { border-color:rgba(192,214,223,.16); }
 .cssbuttons-io-button .icon svg {
   width:1.1em;
   transition:transform 0.3s;
-  color:#0077B6;
+  color:#dbe9ee;
 }
 
 .cssbuttons-io-button:hover .icon svg {
@@ -954,7 +956,7 @@ body.contact-card-open { overflow:hidden; }
 
 @media (max-width:700px){
   .contact-card { padding:1.9rem 1.4rem 1.6rem; }
-  .contact__cta { margin-bottom:2.2rem; }
+  .contact__cta { margin-bottom:0 !important; }
 }
 
 /* Inter hierarchy for copy that previously inherited Manrope. */
@@ -973,7 +975,7 @@ body.preloader-text-active .lh-mark{pointer-events:none;z-index:10001;}
 
 /* Avatar responsiveness and vertical alignment */
 @media (max-width: 700px) {
-  /* Ajustar header para mobile - já definido no CSS principal */
+  /* Ajustar header para mobile - jÃ¡ definido no CSS principal */
   .site-header.pill-nav { top: 12px !important; }
   
   /* Avatar adaptativo para mobile */

@@ -35,7 +35,7 @@ export function initPortfolioSections({gsap,ScrollTrigger}){
   const abort=new AbortController(),{signal}=abort,media=gsap.matchMedia();
   const text=interlude.querySelector('[data-statement]'),cards=[...services.querySelectorAll('.expertise__card')];
   const spotlights=cards.map(initSpotlightCard),observers=[],animations=[];
-  let statementTween,refreshFrame=0,copyTimer=0,copyState='copy',languageCode;
+  let statementTween,refreshFrame=0,copyTimer=0,formStatusTimer=0,copyState='copy',languageCode;
   const lang=()=>document.documentElement.lang==='en'?'en':'pt';
   function rebuildStatement(reduced){
     statementTween?.scrollTrigger?.kill();statementTween?.kill();text.replaceChildren();
@@ -80,10 +80,189 @@ export function initPortfolioSections({gsap,ScrollTrigger}){
         });return timeline;
       });
     });
-    const contactElements=[contact.querySelector('.reachout__intro'),contact.querySelector('.reachout__panel')];
-    enterOnView(contact,contactElements,reduced,()=>gsap.timeline().to(contactElements,{autoAlpha:1,y:0,duration:1,stagger:.15,ease:'power3.out'}));
+
     return()=>{observers.splice(0).forEach(observer=>observer.disconnect());animations.splice(0).forEach(tween=>tween.kill());};
   });
+
+// CONTACT PANEL
+const panel = contact.querySelector('.reachout__panel');
+const ctaButton = contact.querySelector('.cssbuttons-io-button');
+const closePanelBtn = contact.querySelector('.reachout__close-panel');
+
+function openPanel() {
+  if (!panel) return;
+
+  panel.classList.add('is-open');
+  closePanelBtn?.focus();
+}
+
+function closePanel() {
+  if (!panel) return;
+
+  panel.classList.remove('is-open');
+  ctaButton?.focus();
+}
+
+ctaButton?.addEventListener('click', openPanel, { signal });
+closePanelBtn?.addEventListener('click', closePanel, { signal });
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && panel?.classList.contains('is-open')) {
+    closePanel();
+  }
+}, { signal });
+
+document.addEventListener('click', event => {
+  if (
+    panel?.classList.contains('is-open') &&
+    !panel.contains(event.target) &&
+    !ctaButton?.contains(event.target)
+  ) {
+    closePanel();
+  }
+}, { signal });
+
+
+// CONTACT FORM
+const contactForm = contact.querySelector('#contact-form');
+const formStatus = contact.querySelector('#contact-form-status');
+const sentBubble = contact.querySelector('#contact-sent-bubble');
+const sentLabel = contact.querySelector('#contact-sent-label');
+
+const EMAILJS_SERVICE_ID = 'service_na4ca1o';
+const EMAILJS_TEMPLATE_ID = 'template_yy89isd';
+const EMAILJS_PUBLIC_KEY = 'Y27lc6UI_JqbXK-uV';
+
+const statusDot = formStatus?.querySelector('span');
+
+const setFormStatus = (message, state = '') => {
+  if (!formStatus || !statusDot) return;
+
+  formStatus.className = `reachout__form-status ${state}`;
+
+  formStatus.replaceChildren(
+    statusDot,
+    document.createTextNode(message)
+  );
+};
+
+const formMessages = {
+  pt: {
+    loading: 'Enviando mensagem...',
+    success: 'Mensagem enviada com sucesso!',
+    error: 'Não foi possível enviar. Tente novamente.',
+    ready: 'Pronto para enviar',
+    sending: 'Enviando...',
+    send: 'Enviar mensagem',
+    sent: 'Enviado ✓',
+    retry: 'Tentar novamente'
+  },
+  en: {
+    loading: 'Sending message...',
+    success: 'Message sent successfully!',
+    error: 'Could not send. Please try again.',
+    ready: 'Ready to send',
+    sending: 'Sending...',
+    send: 'Send message',
+    sent: 'Sent ✓',
+    retry: 'Try again'
+  }
+};
+
+contactForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (!contactForm.reportValidity()) return;
+
+  const sendButton = contactForm.querySelector('.reachout__send');
+  const buttonText = sendButton?.querySelector('span');
+
+  if (!sendButton || !buttonText) return;
+
+  const messages = formMessages[lang()];
+  const formData = new FormData(contactForm);
+
+  const templateParams = {
+    from_name: formData.get('from_name'),
+    reply_to: formData.get('reply_to'),
+    subject: formData.get('subject'),
+    message: formData.get('message')
+  };
+
+  clearTimeout(formStatusTimer);
+
+  sendButton.disabled = true;
+  buttonText.textContent = messages.sending;
+
+  setFormStatus(messages.loading);
+
+  try {
+    if (!window.emailjs) {
+      throw new Error('EmailJS não foi carregado.');
+    }
+
+    if (
+      EMAILJS_SERVICE_ID === 'SEU_SERVICE_ID' ||
+      EMAILJS_TEMPLATE_ID === 'SEU_TEMPLATE_ID' ||
+      EMAILJS_PUBLIC_KEY === 'SUA_PUBLIC_KEY'
+    ) {
+      throw new Error('Configure as credenciais do EmailJS.');
+    }
+
+    await window.emailjs.send(
+      EMAILJS_SERVICE_ID,
+      EMAILJS_TEMPLATE_ID,
+      templateParams,
+      { publicKey: EMAILJS_PUBLIC_KEY }
+    );
+    contactForm.reset();
+
+    setFormStatus(messages.success, 'is-success');
+
+    // Show the sent WhatsApp-style bubble
+    if (sentBubble) {
+      sentLabel.textContent = lang() === 'en' ? 'Sent!' : 'Enviado!';
+
+      sentBubble.hidden = true;
+
+      requestAnimationFrame(() => {
+        sentBubble.hidden = false;
+
+        sentBubble.scrollIntoView({
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+          block: 'nearest'
+        });
+      });
+
+      requestAnimationFrame(() => {
+        sentBubble.scrollIntoView({
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+          block: 'nearest'
+        });
+      });
+    }
+    buttonText.textContent = messages.sent;
+
+    formStatusTimer = setTimeout(() => {
+      buttonText.textContent = messages.send;
+      setFormStatus(messages.ready);
+    }, 4000);
+
+  } catch (error) {
+    console.error('Erro ao enviar contato:', error);
+
+    setFormStatus(messages.error, 'is-error');
+    buttonText.textContent = messages.retry;
+
+  } finally {
+    sendButton.disabled = false;
+  }
+}, { signal });
+
   cards.forEach(card=>{
     const float=card.querySelector('[data-service-float]'),playhead=card.querySelector('[data-service-playhead]');
     function hover(active){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;gsap.to(float,{y:active?-7:0,duration:.6,ease:'power3.out',overwrite:'auto'});if(playhead)gsap.to(playhead,{x:active?78:0,duration:1.1,ease:'power2.inOut',overwrite:'auto'});}
@@ -96,8 +275,20 @@ export function initPortfolioSections({gsap,ScrollTrigger}){
     contact.querySelector('[data-copy-email-label]').textContent=copy[lang()][copyState];
     copyTimer=setTimeout(()=>{copyState='copy';contact.querySelector('[data-copy-email-label]').textContent=copy[lang()].copy;},2500);
   },{signal});
-  contact.querySelector('[data-copyright-year]').textContent=new Date().getFullYear();
-  function dispose(){abort.abort();media.revert();statementTween?.scrollTrigger?.kill();statementTween?.kill();cancelAnimationFrame(refreshFrame);clearTimeout(copyTimer);observers.forEach(observer=>observer.disconnect());animations.forEach(tween=>tween.kill());spotlights.forEach(spotlight=>spotlight.dispose());gsap.killTweensOf(services.querySelectorAll('[data-service-float],[data-service-playhead]'));}
+  const yearEl=contact.querySelector('[data-copyright-year]');if(yearEl){yearEl.textContent=new Date().getFullYear();}
+  function dispose(){
+  abort.abort();
+  media.revert();
+  statementTween?.scrollTrigger?.kill();
+  statementTween?.kill();
+  cancelAnimationFrame(refreshFrame);
+  clearTimeout(copyTimer);
+  clearTimeout(formStatusTimer);
+  observers.forEach(observer=>observer.disconnect());
+  animations.forEach(tween=>tween.kill());
+  spotlights.forEach(spotlight=>spotlight.dispose());
+  gsap.killTweensOf(services.querySelectorAll('[data-service-float],[data-service-playhead]'));
+}
   window.addEventListener('pagehide',event=>{if(!event.persisted)dispose();},{signal});
   interlude.statement={get text(){return copy[lang()].statement;},get tween(){return statementTween;}};
   return {dispose};

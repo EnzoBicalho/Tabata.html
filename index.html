@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -35,6 +35,7 @@
     <link rel="stylesheet" href="spotlight-card.css?v=20261126-1" />
     <link rel="stylesheet" href="profile-cards.css?v=20261126-spotlight-now-1" />
     <link rel="stylesheet" href="portfolio-sections.css?v=20261127-unclip-2" />
+    <link rel="stylesheet" href="Heatwave.css" />
     <noscript><link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css" /><link rel="stylesheet" href="style.css?v=20261127-inter-tempting-1" /><link rel="stylesheet" href="glasssurface.css?v=20260819-10" /></noscript>
   </head>
   <body class="hero-in-view">
@@ -322,8 +323,331 @@
         <div class="profile__footer"><span>BELO HORIZONTE, BRASIL</span><span class="profile__availability"><i></i><span data-profile-text="availability">Aberto a novos projetos</span></span><div><a href="mailto:enzobicalhocontato@gmail.com">E-mail ↗</a><a href="https://www.instagram.com/ezbicalho/" target="_blank" rel="noopener">Instagram ↗</a></div></div>
       </section>
 
-      <section class="reachout" id="contato" aria-labelledby="contact-heading"><div class="studio-eyebrow"><span class="studio-eyebrow__main"><span>( 05 )</span><span data-section-text="contactLabel">CONTATO</span></span><span class="reachout__availability"><i aria-hidden="true"></i><span data-section-text="availability">Aberto a novos projetos</span></span></div><div class="reachout__main"><div class="reachout__intro"><p class="reachout__kicker" data-section-text="contactKicker">A PRÓXIMA IDEIA PODE SER A SUA.</p><h2 class="reachout__title" id="contact-heading"><span><span data-section-text="contactLine1">Vamos dar forma</span></span><span><span><em data-section-text="contactLine2">à próxima ideia.</em></span></span></h2><p class="reachout__copy" data-section-text="contactCopy">Um site, uma identidade ou uma história em movimento. Me conta o que você tem em mente e a gente começa por aí.</p></div><div class="reachout__panel"><div class="reachout__panel-top"><img class="reachout__monogram" src="assets/Logo.png" alt="" /><span data-section-text="contactPanel">VAMOS CONVERSAR</span></div><a class="reachout__email" href="mailto:enzobicalhocontato@gmail.com"><span>enzobicalhocontato@gmail.com</span><span aria-hidden="true">↗</span></a><button class="reachout__copy-button" type="button" data-copy-email><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M12 7V3H3v9h4"/></svg><span data-copy-email-label aria-live="polite">Copiar e-mail</span></button><div class="reachout__networks"><a class="reachout__network" href="https://www.instagram.com/ezbicalho/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span aria-hidden="true">↗</span><small>@ezbicalho</small></a><a class="reachout__network" href="https://github.com/EnzoBicalho" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span><small>@EnzoBicalho</small></a></div><button class="reachout__other" id="open-contact-card" type="button" aria-haspopup="dialog" aria-controls="contact-card"><span data-section-text="contactOther">Outros canais de contato</span><span aria-hidden="true">↗</span></button></div></div><footer class="reachout__footer"><span>© <span data-copyright-year>2026</span> ENZO BICALHO</span><span>BELO HORIZONTE, BRASIL</span><a href="#top"><span data-section-text="backToTop">Voltar ao início</span><span aria-hidden="true">↑</span></a></footer></section>
-    </main>
+
+<section class="reachout" id="contato" aria-labelledby="contact-heading">
+
+  <div class="heatwave-bg" id="heatwave-container"></div>
+
+  <div class="studio-eyebrow">
+    <span class="studio-eyebrow__main">
+      <span>( 05 )</span>
+      <span data-section-text="contactLabel">CONTATO</span>
+    </span>
+
+    <span class="reachout__availability">
+      <i aria-hidden="true"></i>
+      <span data-section-text="availability">Aberto a novos projetos</span>
+    </span>
+  </div>
+
+  <div class="reachout__main">
+    <div class="reachout__intro">
+      <p class="reachout__kicker" data-section-text="contactKicker">
+        A PRÓXIMA IDEIA PODE SER A SUA.
+      </p>
+
+      <h2 class="reachout__title" id="contact-heading">
+        <span>
+          <span data-section-text="contactLine1">Vamos dar forma</span>
+        </span>
+        <span>
+          <span>
+            <em data-section-text="contactLine2">à próxima ideia.</em>
+          </span>
+        </span>
+      </h2>
+    </div>
+  </div>
+
+  <div class="reachout__cta-wrapper">
+
+    <!-- PAINEL COM OS DOIS CARDS -->
+    <div class="reachout__panel">
+
+      <!-- CARD 01: INFORMAÇÕES DE CONTATO -->
+      <div class="reachout__info">
+
+        <div class="reachout__panel-top">
+          <img class="reachout__monogram" src="assets/Logo.png" alt="" />
+
+          <span data-section-text="contactPanel">VAMOS CONVERSAR</span>
+
+          <button
+            class="reachout__close-panel"
+            type="button"
+            aria-label="Fechar painel de contato"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 15L9 9M9 15L15 9"
+                stroke="#e0e0e0" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="reachout__info-content">
+          <span class="reachout__mini-label">CONTACT / 01</span>
+
+          <h3 class="reachout__info-title">
+            Boas ideias<br>
+            começam com<br>
+            uma <em>conversa.</em>
+          </h3>
+
+          <p class="reachout__info-description">
+            Tem um projeto em mente? Me conta um pouco sobre ele.
+            Vai ser um prazer conhecer sua ideia.
+          </p>
+        </div>
+
+        <div class="reachout__contact-links">
+
+          <a class="reachout__email" href="mailto:enzobicalhocontato@gmail.com">
+            <span>enzobicalhocontato@gmail.com</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <button class="reachout__copy-button" type="button" data-copy-email>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
+              aria-hidden="true">
+              <rect x="7" y="7" width="10" height="10" rx="1.5"/>
+              <path d="M12 7V3H3v9h4"/>
+            </svg>
+            <span data-copy-email-label aria-live="polite">Copiar e-mail</span>
+          </button>
+
+          <div class="reachout__networks">
+
+            <a class="reachout__network"
+              href="https://www.instagram.com/ezbicalho/"
+              target="_blank" rel="noopener noreferrer">
+              <span>Instagram</span>
+              <span aria-hidden="true">↗</span>
+              <small>@ezbicalho</small>
+            </a>
+
+            <a class="reachout__network"
+              href="https://github.com/EnzoBicalho"
+              target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
+              <small>@EnzoBicalho</small>
+            </a>
+
+          </div>
+
+          <button
+            class="reachout__other"
+            id="open-contact-card"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="contact-card"
+          >
+            <span data-section-text="contactOther">Outros canais de contato</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- CARD 02: FORMULÁRIO DE MENSAGEM -->
+
+<!-- CARD 02: WHATSAPP-STYLE CHAT -->
+<div class="reachout__message-card">
+
+  <div class="reachout__chat-header">
+
+    <div class="reachout__chat-avatar">
+      <img src="assets/Logo.png" alt="">
+      <span></span>
+    </div>
+
+    <div class="reachout__chat-identity">
+      <strong>Nova mensagem</strong>
+      <small>Vamos começar uma conversa</small>
+    </div>
+
+    <span class="reachout__chat-status">ONLINE</span>
+
+  </div>
+
+  <div class="reachout__chat-thread" aria-live="polite">
+
+    <!-- BOT MESSAGE -->
+    <div class="reachout__bubble-row reachout__bubble-row--received">
+
+      <div class="reachout__bubble reachout__bubble--received">
+
+        <div class="reachout__bubble-intro">
+          <span class="reachout__bubble-label">NOVA CONVERSA</span>
+          <p>Olá! 👋 Que tal começarmos uma conversa?</p>
+          <small>Me conta um pouco sobre sua ideia.</small>
+        </div>
+
+        <form class="reachout__form" id="contact-form">
+
+          <label class="reachout__field">
+            <span>SEU NOME</span>
+            <input
+              type="text"
+              name="from_name"
+              placeholder="Como posso te chamar?"
+              maxlength="80"
+              autocomplete="name"
+              required
+            >
+          </label>
+
+          <label class="reachout__field">
+            <span>SEU E-MAIL</span>
+            <input
+              type="email"
+              name="reply_to"
+              placeholder="voce@email.com"
+              maxlength="120"
+              autocomplete="email"
+              required
+            >
+          </label>
+
+          <label class="reachout__field">
+            <span>ASSUNTO</span>
+            <select name="subject" required>
+              <option value="" disabled selected>
+                Sobre o que vamos conversar?
+              </option>
+              <option value="Desenvolvimento web">Desenvolvimento web</option>
+              <option value="Design e identidade visual">Design e identidade visual</option>
+              <option value="Edição e motion">Edição e motion</option>
+              <option value="Outro projeto">Outro projeto</option>
+            </select>
+          </label>
+
+          <label class="reachout__field">
+            <span>SUA MENSAGEM</span>
+            <textarea
+              name="message"
+              placeholder="Escreva sua ideia aqui..."
+              rows="4"
+              maxlength="3000"
+              required
+            ></textarea>
+          </label>
+
+          <div class="reachout__form-bottom">
+
+            <span
+              class="reachout__form-status"
+              id="contact-form-status"
+              aria-live="polite"
+            >
+              <span></span>
+              Pronto para enviar
+            </span>
+
+            <button class="reachout__send" type="submit">
+              <span>Enviar</span>
+
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M5 12h14M13 5l7 7-7 7"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+          </div>
+
+        </form>
+
+        <span class="reachout__bubble-time">Agora mesmo</span>
+
+      </div>
+
+    </div>
+
+    <!-- USER SENT MESSAGE -->
+    <div
+      class="reachout__bubble-row reachout__bubble-row--sent"
+      id="contact-sent-bubble"
+      hidden
+    >
+
+      <div class="reachout__bubble reachout__bubble--sent">
+
+        <span id="contact-sent-label">Enviado!</span>
+
+        <div class="reachout__sent-meta">
+          <small>Agora mesmo</small>
+
+          <svg
+            viewBox="0 0 18 12"
+            fill="none"
+            aria-label="Mensagem enviada"
+          >
+            <path
+              d="M1 6l3.5 4L12 1"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M6 6l3.5 4L17 1"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+    </div>
+
+    <!-- BOTÃO ORIGINAL -->
+    <button class="cssbuttons-io-button" type="button">
+      Get started
+
+      <div class="icon">
+        <svg height="24" width="24" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 0h24v24H0z" fill="none"></path>
+          <path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"
+            fill="currentColor"></path>
+        </svg>
+      </div>
+    </button>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="reachout__footer">
+    <span style="font-size:0.8rem; font-family:Inter; font-weight:400;">
+      <span style="color:#a0a0a0;">Feito por </span>
+
+      <img src="assets/Icone.ico" alt="Ícone" width="20" height="20"
+        style="vertical-align:middle; margin-right:6px;">
+
+      <a href="#"
+        style="color:inherit; text-decoration:none; font-family:Inter; font-weight:600;">
+        Enzo Bicalho
+      </a>
+    </span>
+  </footer>
+
+</section>
+</main>
 
     <div class="contact-card-overlay" id="contact-card-overlay" aria-hidden="true"></div>
     <div class="contact-card" id="contact-card" role="dialog" aria-modal="true" aria-labelledby="contact-card-title" aria-hidden="true">
@@ -392,6 +716,16 @@
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js" defer></script>
     <script type="module" src="script.js?v=20261127-unclip-2"></script>
     <script type="module" src="avatar-demo.js"></script>
+    <script type="module" src="Heatwave.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="module">
+      import Heatwave from './Heatwave.js';
+      const host = document.getElementById('heatwave-container');
+      if (host) {
+        Heatwave({}, host);
+      }
+    </script>
+
     <script type="importmap">
       {"imports":{"three":"https://unpkg.com/three@0.173.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.173.0/examples/jsm/"}}
     </script>
