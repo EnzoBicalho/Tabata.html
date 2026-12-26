@@ -24,7 +24,7 @@ export async function initHero({gsap,ScrollTrigger,lenis,reduceMotion=false}){
   let renderer;
   try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});}
   catch(error){root.dataset.renderer='fallback';console.warn('Hero: WebGL unavailable; showing fallback.',error);if(!reduceMotion)gsap.set(root.querySelector('.lh-fallback img'),{yPercent:110});afterLoading(()=>{if(reduceMotion)return;introTimeline=gsap.timeline();introTimeline.fromTo(root.querySelector('.lh-fallback img'),{yPercent:110},{yPercent:0,duration:1.25,ease:'power3.out'},0);enterChrome(introTimeline);});window.addEventListener('pagehide',()=>{introTimeline?.kill();disposeHeader();abort.abort();},{once:true});return;}
-  const pixelRatio=Math.min(Math.max(devicePixelRatio||1,1.5),2);renderer.setPixelRatio(pixelRatio);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const pixelRatio = Math.min(devicePixelRatio || 1, 1.5);renderer.setPixelRatio(pixelRatio);renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.NoToneMapping;renderer.autoClear=false;
   renderer.setClearColor(0x000000,0);
   // Keep actual HTML typography between the animated background and portrait.
@@ -39,7 +39,10 @@ export async function initHero({gsap,ScrollTrigger,lenis,reduceMotion=false}){
   scene.add(portrait);alternate.add(blueprint);addStudioLights(scene);
   const quadScene=new THREE.Scene(),quadCamera=new THREE.Camera(),quadGeometry=new THREE.PlaneGeometry(2,2);
   const quad=new THREE.Mesh(quadGeometry);quad.frustumCulled=false;quadScene.add(quad);
-  const target=()=>new THREE.WebGLRenderTarget(1,1,{samples:4,depthBuffer:true});
+  const target = () => new THREE.WebGLRenderTarget(1, 1, {
+    samples: 0,
+    depthBuffer: true
+  });
   const portraitTarget=target(),blueprintTarget=target(),noiseTarget=target(),flowTarget=target();
 
   const point=new THREE.Vector2(),smooth=new THREE.Vector2(),previousPoint=new THREE.Vector2();
