@@ -256,7 +256,15 @@ export function initPortfolioSections({gsap,ScrollTrigger}){
 
   let panelEntrance=null;
   let sentBubbleAnimation=null;
+  let contactMorph=null;
+  let morphTimeline=null;
 
+  window.__contactMorphDebug = () => ({
+    contactMorph,
+    pieces: contactMorph?.group?.pieces?.size,
+    timelineActive: morphTimeline?.isActive(),
+    panelOpen: panel?.classList.contains('is-open')
+  });
 
   // ==========================================
   // EB ASSISTANT — GSAP SEQUENCE
@@ -594,11 +602,258 @@ assistantTimeline.call(()=>{
     assistantLoaderTween=null;
   }
 
+function createContactMorph(){
+  if(
+    !window.GlassGroup ||
+    !ctaButton ||
+    !panel
+  ) return null;
+
+  const group = window.GlassGroup(document.body,{
+    merge:0,
+    refraction:1.3,
+    depth:24,
+    frost:18,
+    saturation:1.4,
+    brightness:1.05,
+    shine:1,
+    shadow:.5,
+    tint:'rgba(12, 19, 30, .72)',
+    tintOpacity:.7,
+    style:{
+      position:'fixed',
+      inset:'0',
+      width:'100%',
+      height:'100%',
+      pointerEvents:'none',
+      zIndex:'999'
+    }
+  });
+
+  const createPiece = (radius = 14) => {
+    return group.createSurface({
+      width:1,
+      height:1,
+      borderRadius:radius,
+      bare:true,
+      interactive:false,
+      intro:false,
+      adaptive:false,
+      style:{
+        position:'fixed',
+        left:'0',
+        top:'0',
+        width:'1px',
+        height:'1px',
+        pointerEvents:'none',
+        background:'transparent'
+      }
+    });
+  };
+
+  const buttonGlass = createPiece(14);
+  const panelGlass = createPiece(13);
+
+  return {
+    group,
+    buttonGlass,
+    panelGlass,
+    destroy(){
+      buttonGlass.destroy();
+      panelGlass.destroy();
+      group.destroy();
+    }
+  };
+}
+
+function getMorphBounds(element){
+  const rect = element.getBoundingClientRect();
+
+  return {
+    left:rect.left,
+    top:rect.top,
+    width:rect.width,
+    height:rect.height,
+    radius:parseFloat(getComputedStyle(element).borderRadius) || 14
+  };
+}
+
+function playContactMorph(start){
+  if(!ctaButton || !panel) return;
+
+  morphTimeline?.kill();
+
+  contactMorph?.destroy();
+  contactMorph = createContactMorph();
+
+  console.log('[MORPH DEBUG] criação:', contactMorph);
+
+  if(!contactMorph) {
+    console.error('[MORPH DEBUG] createContactMorph retornou null');
+    return;
+  }
+
+  console.log('[MORPH DEBUG] peças:', contactMorph.group.pieces.size);
+
+  const {
+    group,
+    buttonGlass,
+    panelGlass
+  } = contactMorph;
+  const canvas = group.element.querySelector('canvas');
+
+console.log('[GLASS CANVAS CHECK]', {
+  canvasExists: !!canvas,
+  canvasWidth: canvas?.width,
+  canvasHeight: canvas?.height,
+  canvasRect: canvas?.getBoundingClientRect().toJSON(),
+  canvasStyle: canvas ? {
+    display: getComputedStyle(canvas).display,
+    opacity: getComputedStyle(canvas).opacity,
+    visibility: getComputedStyle(canvas).visibility,
+    zIndex: getComputedStyle(canvas).zIndex
+  } : null,
+  groupStyle: {
+    position: getComputedStyle(group.element).position,
+    zIndex: getComputedStyle(group.element).zIndex,
+    opacity: getComputedStyle(group.element).opacity
+  }
+});
+
+  const end = getMorphBounds(panel);
+  console.log('[MORPH RECT]', {
+    button: buttonGlass.element.getBoundingClientRect().toJSON(),
+    panel: panelGlass.element.getBoundingClientRect().toJSON(),
+    group: group.element.getBoundingClientRect().toJSON(),
+    stage: group.element.querySelector('canvas')?.getBoundingClientRect().toJSON()
+  });
+
+  const setBounds = (surface, bounds) => {
+    gsap.set(surface.element,{
+      position:'fixed',
+      left:bounds.left,
+      top:bounds.top,
+      width:bounds.width,
+      height:bounds.height,
+      borderRadius:bounds.radius,
+      opacity:1
+    });
+
+    surface.update({
+      width:bounds.width,
+      height:bounds.height,
+      borderRadius:bounds.radius
+    });
+  };
+
+  const updateBounds = (surface, bounds) => {
+    surface.update({
+      width:bounds.width,
+      height:bounds.height,
+      borderRadius:bounds.radius
+    });
+  };
+
+  const buttonStart = {...start};
+  const panelStart = {
+    left:start.left + start.width / 2,
+    top:start.top + start.height / 2,
+    width:1,
+    height:1,
+    radius:14
+  };
+
+  setBounds(buttonGlass,panelStart);
+  setBounds(panelGlass,panelStart);
+
+  const progress = {value:0};
+
+  group.update({merge:0});
+
+  morphTimeline = gsap.timeline({
+    onComplete:()=>{
+      gsap.to(
+        [buttonGlass.element,panelGlass.element],
+        {
+          opacity:0,
+          duration:.18,
+          onComplete:()=>{
+            contactMorph?.destroy();
+            contactMorph=null;
+          }
+        }
+      );
+    }
+  });
+  console.log('[MORPH DEBUG] timeline criada:', morphTimeline);
+  console.log('[MORPH DEBUG] peças:', group.pieces.size);
+  console.log('[MORPH DEBUG] início:', start);
+  console.log('[MORPH DEBUG] destino:', end);
+
+  morphTimeline
+    .to(progress,{
+      value:1,
+      duration:.85,
+      ease:'power3.inOut',
+      onUpdate:()=>{
+        const p=progress.value;
+
+        const current={
+          left:gsap.utils.interpolate(
+            buttonStart.left,end.left,p
+          ),
+          top:gsap.utils.interpolate(
+            buttonStart.top,end.top,p
+          ),
+          width:gsap.utils.interpolate(
+            buttonStart.width,end.width,p
+          ),
+          height:gsap.utils.interpolate(
+            buttonStart.height,end.height,p
+          ),
+          radius:gsap.utils.interpolate(
+            14,13,p
+          )
+        };
+        setBounds(buttonGlass,current);
+        updateBounds(buttonGlass,current);
+
+        setBounds(panelGlass,current);
+        updateBounds(panelGlass,current);
+        if (p > 0.45 && p < 0.46) {
+          console.log('[MORPH SIZE CHECK]', {
+            expected: {
+              width: current.width,
+              height: current.height
+            },
+            button: buttonGlass.element.getBoundingClientRect().toJSON(),
+            panel: panelGlass.element.getBoundingClientRect().toJSON(),
+            styles: {
+              button: getComputedStyle(buttonGlass.element).cssText,
+              panel: getComputedStyle(panelGlass.element).cssText
+            }
+          });
+        }
+        group.update({
+          merge:16 + Math.sin(p*Math.PI)*35
+        });
+      }
+    });
+}
   function openPanel(){
     playContactSound(contactSounds.open);
     if(!panel||panel.classList.contains('is-open'))return;
 
+    const morphStart = getMorphBounds(ctaButton);
+
     panel.classList.add('is-open');
+
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        playContactMorph(morphStart);
+      });
+    });
+
     closePanelBtn?.focus();
 
     function splitAssistantText(element, text){

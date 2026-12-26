@@ -6041,6 +6041,11 @@ function createGlassGroup(parent, options = {}) {
   return {
     element: host,
     pieces,
+    update(next = {}) {
+      Object.assign(look, next);
+      wake();
+      return this;
+    },
     createSurface(surfaceOptions = {}) {
       return createGlassSurface(host, { ...surfaceOptions, group: this });
     },
@@ -6198,107 +6203,143 @@ window.GlassSurface = createGlassSurface;
 window.GlassGroup = createGlassGroup;
 window.GlassLens = createGlassLens;
 
+
 export function initReachoutGlass() {
   const header = document.querySelector(".reachout__chat-header");
+  const address = document.querySelector(".reachout__iphone-address");
 
-  if (!header || header.__reachoutGlassCleanup) return;
+  const cleanups = [];
 
-  const previousPosition = header.style.position;
-  const previousIsolation = header.style.isolation;
+  const createSurface = (element, options) => {
+    if (!element || element.__reachoutGlassCleanup) return null;
 
-  if (getComputedStyle(header).position === "static") {
-    header.style.position = "relative";
-  }
+    const previousPosition = element.style.position;
+    const previousIsolation = element.style.isolation;
 
-  header.style.isolation = "isolate";
-
-  const previousChildren = [...header.children].map(element => ({
-    element,
-    position: element.style.position,
-    zIndex: element.style.zIndex
-  }));
-
-  previousChildren.forEach(({ element }) => {
     if (getComputedStyle(element).position === "static") {
       element.style.position = "relative";
     }
 
-    if (!element.style.zIndex) {
-      element.style.zIndex = "1";
-    }
-  });
+    element.style.isolation = "isolate";
 
-  let glass;
+    const previousChildren = [...element.children].map(child => ({
+      element: child,
+      position: child.style.position,
+      zIndex: child.style.zIndex
+    }));
 
-  try {
-    glass = window.GlassSurface(header, {
-      width: "100%",
-      height: "100%",
-      borderRadius: getComputedStyle(header).borderTopLeftRadius || "16px",
+    previousChildren.forEach(({ element: child }) => {
+      if (getComputedStyle(child).position === "static") {
+        child.style.position = "relative";
+      }
 
-      refraction: 1.2,
-      depth: 22,
-      zoom: 1,
-      dispersion: 0.08,
-      frost: 3,
-      tint: "#ffffff",
-      tintOpacity: 0.16,
-      saturation: 1.15,
-      brightness: 1,
-      shine: 0.85,
-      lightAngle: 0,
-      shadow: 0.22,
+      if (!child.style.zIndex) child.style.zIndex = "1";
+    });
 
-      interactive: false,
-      followPointer: false,
-      adaptive: false,
-      intro: false,
-      bare: false,
+    let glass;
 
-      style: {
-        position: "absolute",
-        inset: "0",
+    try {
+      glass = window.GlassSurface(element, {
         width: "100%",
         height: "100%",
-        zIndex: "0",
-        pointerEvents: "none",
-        overflow: "hidden"
-      }
-    });
+        borderRadius: options.radius,
+        refraction: options.refraction,
+        depth: options.depth,
+        zoom: options.zoom,
+        dispersion: options.dispersion,
+        frost: options.frost,
+        tint: options.tint,
+        tintOpacity: options.tintOpacity,
+        saturation: options.saturation,
+        brightness: options.brightness,
+        shine: options.shine,
+        lightAngle: options.lightAngle,
+        shadow: options.shadow,
+        interactive: false,
+        followPointer: false,
+        adaptive: false,
+        intro: false,
+        bare: false,
+        style: {
+          position: "absolute",
+          inset: "0",
+          width: "100%",
+          height: "100%",
+          zIndex: "0",
+          pointerEvents: "none",
+          overflow: "hidden"
+        }
+      });
 
-    glass.element.setAttribute("aria-hidden", "true");
-    glass.element.style.pointerEvents = "none";
+      glass.element.setAttribute("aria-hidden", "true");
+      glass.element.style.pointerEvents = "none";
+      element.prepend(glass.element);
 
-  } catch (error) {
-    previousChildren.forEach(({ element, position, zIndex }) => {
-      element.style.position = position;
-      element.style.zIndex = zIndex;
-    });
+      const cleanup = () => {
+        glass.destroy();
 
-    header.style.position = previousPosition;
-    header.style.isolation = previousIsolation;
+        previousChildren.forEach(({ element: child, position, zIndex }) => {
+          child.style.position = position;
+          child.style.zIndex = zIndex;
+        });
 
-    console.error("[ReachoutGlass]", error);
-    return;
-  }
+        element.style.position = previousPosition;
+        element.style.isolation = previousIsolation;
 
-  const cleanup = () => {
-    glass.destroy();
+        delete element.__reachoutGlassCleanup;
+      };
 
-    previousChildren.forEach(({ element, position, zIndex }) => {
-      element.style.position = position;
-      element.style.zIndex = zIndex;
-    });
+      element.__reachoutGlassCleanup = cleanup;
+      cleanups.push(cleanup);
 
-    header.style.position = previousPosition;
-    header.style.isolation = previousIsolation;
+      return glass;
+    } catch (error) {
+      previousChildren.forEach(({ element: child, position, zIndex }) => {
+        child.style.position = position;
+        child.style.zIndex = zIndex;
+      });
 
-    delete header.__reachoutGlassCleanup;
+      element.style.position = previousPosition;
+      element.style.isolation = previousIsolation;
+
+      console.error("[ReachoutGlass]", error);
+      return null;
+    }
   };
 
-  header.__reachoutGlassCleanup = cleanup;
+  createSurface(header, {
+    radius: "16px",
+    refraction: 1.2,
+    depth: 22,
+    zoom: 1,
+    dispersion: 0.08,
+    frost: 3,
+    tint: "#ffffff",
+    tintOpacity: 0.16,
+    saturation: 1.15,
+    brightness: 1,
+    shine: 0.85,
+    lightAngle: 0,
+    shadow: 0.22
+  });
 
-  return cleanup;
+  createSurface(address, {
+    radius: "999px",
+    refraction: 1.2,
+    depth: 20,
+    zoom: 1,
+    dispersion: 0.08,
+    frost: 16,
+    tint: "#ffffff",
+    tintOpacity:0.04,
+    saturation: 1.45,
+    brightness: 1,
+    shine: 1,
+    lightAngle: 0,
+    shadow: 1
+  });
+
+  return () => cleanups.forEach(cleanup => cleanup());
 }
 
 if (typeof window !== "undefined") {
