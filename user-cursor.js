@@ -14,6 +14,7 @@ function step(state,target,dt,config){
 }
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const nativeSelector='input,textarea,select,iframe,[contenteditable]:not([contenteditable="false"]),[data-native-cursor]';
+const cursorIgnoreSelector='iframe,[data-native-cursor]';
 
 export function initUserCursor(){
   const root=document.querySelector('.user-cursor');if(!root)return;
@@ -82,10 +83,10 @@ export function initUserCursor(){
   function move(event){
     mouseX=event.clientX;mouseY=event.clientY;
     if(controlled){
-      if(!fine.matches||event.pointerType==='touch'||event.target.closest?.(nativeSelector)){hide();return;}
+      if(!fine.matches||event.pointerType==='touch'||event.target.closest?.(cursorIgnoreSelector)){hide();return;}
       visible=true;root.classList.add('is-visible');document.body.classList.add('has-custom-cursor');wake();return;
     }
-    if(!fine.matches||event.pointerType==='touch'||event.target.closest?.(nativeSelector)){hide();return;}
+    if(!fine.matches||event.pointerType==='touch'||event.target.closest?.(cursorIgnoreSelector)){hide();return;}
     if(initialized&&visible)advance(performance.now());
     targetX=event.clientX;targetY=event.clientY;
     if(!initialized){
@@ -120,7 +121,7 @@ export function initUserCursor(){
     delegate(){if(controlled)root.classList.add('is-delegated');},
     release(){if(!controlled)return;controlled=false;
       const target=document.elementFromPoint(mouseX,mouseY);
-      if(visible&&initialized&&!disposed&&fine.matches&&!reduced.matches&&!document.hidden&&target&&!target.closest?.(nativeSelector)){
+      if(visible&&initialized&&!disposed&&fine.matches&&!reduced.matches&&!document.hidden&&target&&!target.closest?.(cursorIgnoreSelector)){
         returning=true;returnElapsed=0;returnFrom={x:p.x.value,y:p.y.value,lx:l.x.value,ly:l.y.value};
         targetX=mouseX;targetY=mouseY;pressed=false;
         root.style.setProperty('--return-dot','1');root.style.setProperty('--return-arrow','0');root.style.setProperty('--return-label','0');

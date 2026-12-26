@@ -324,6 +324,7 @@
       </section>
 
 
+
 <section class="reachout" id="contato" aria-labelledby="contact-heading">
 
   <div class="heatwave-bg" id="heatwave-container"></div>
@@ -361,257 +362,501 @@
 
   <div class="reachout__cta-wrapper">
 
-    <!-- PAINEL COM OS DOIS CARDS -->
     <div class="reachout__panel">
 
       <!-- CARD 01: INFORMAÇÕES DE CONTATO -->
-      <div class="reachout__info">
 
-        <div class="reachout__panel-top">
-          <img class="reachout__monogram" src="assets/Logo.png" alt="" />
+<div class="reachout__info">
 
-          <span data-section-text="contactPanel">VAMOS CONVERSAR</span>
+  <!-- SAFARI TOOLBAR -->
 
-          <button
-            class="reachout__close-panel"
-            type="button"
-            aria-label="Fechar painel de contato"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-              xmlns="http://www.w3.org/2000/svg">
-              <path d="M15 15L9 9M9 15L15 9"
-                stroke="#e0e0e0" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </button>
-        </div>
+<!-- SAFARI TOOLBAR -->
+<div class="reachout__safari-toolbar" aria-label="Safari toolbar">
 
-        <div class="reachout__info-content">
-          <span class="reachout__mini-label">CONTACT / 01</span>
+  <!-- WINDOW CONTROLS + LEFT ACTIONS -->
+  <div class="reachout__safari-left">
 
-          <h3 class="reachout__info-title">
-            Boas ideias<br>
-            começam com<br>
-            uma <em>conversa.</em>
-          </h3>
+    <div class="reachout__safari-controls">
+      <button
+        class="reachout__close-panel reachout__safari-dot reachout__safari-dot--red"
+        type="button"
+        aria-label="Fechar painel de contato"
+      >
+        <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M3 3L9 9M9 3L3 9"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"/>
+        </svg>
+      </button>
 
-          <p class="reachout__info-description">
-            Tem um projeto em mente? Me conta um pouco sobre ele.
-            Vai ser um prazer conhecer sua ideia.
-          </p>
-        </div>
-
-        <div class="reachout__contact-links">
-
-          <a class="reachout__email" href="mailto:enzobicalhocontato@gmail.com">
-            <span>enzobicalhocontato@gmail.com</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-
-          <button class="reachout__copy-button" type="button" data-copy-email>
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
-              aria-hidden="true">
-              <rect x="7" y="7" width="10" height="10" rx="1.5"/>
-              <path d="M12 7V3H3v9h4"/>
-            </svg>
-            <span data-copy-email-label aria-live="polite">Copiar e-mail</span>
-          </button>
-
-          <div class="reachout__networks">
-
-            <a class="reachout__network"
-              href="https://www.instagram.com/ezbicalho/"
-              target="_blank" rel="noopener noreferrer">
-              <span>Instagram</span>
-              <span aria-hidden="true">↗</span>
-              <small>@ezbicalho</small>
-            </a>
-
-            <a class="reachout__network"
-              href="https://github.com/EnzoBicalho"
-              target="_blank" rel="noopener noreferrer">
-              <span>GitHub</span>
-              <span aria-hidden="true">↗</span>
-              <small>@EnzoBicalho</small>
-            </a>
-
-          </div>
-
-          <button
-            class="reachout__other"
-            id="open-contact-card"
-            type="button"
-            aria-haspopup="dialog"
-            aria-controls="contact-card"
-          >
-            <span data-section-text="contactOther">Outros canais de contato</span>
-            <span aria-hidden="true">↗</span>
-          </button>
-
-        </div>
-      </div>
-
-      <!-- CARD 02: FORMULÁRIO DE MENSAGEM -->
-
-<!-- CARD 02: WHATSAPP-STYLE CHAT -->
-<div class="reachout__message-card">
-
-  <div class="reachout__chat-header">
-
-    <div class="reachout__chat-avatar">
-      <img src="assets/Logo.png" alt="">
-      <span></span>
+      <span class="reachout__safari-dot reachout__safari-dot--yellow"></span>
+      <span class="reachout__safari-dot reachout__safari-dot--green"></span>
     </div>
 
-    <div class="reachout__chat-identity">
-      <strong>Nova mensagem</strong>
-      <small>Vamos começar uma conversa</small>
-    </div>
+    <span class="reachout__safari-icon" aria-hidden="true">
+      <!-- Sidebar -->
+      <svg viewBox="0 0 20 20" fill="none">
+        <rect x="2.5" y="3.5" width="15" height="13" rx="2"
+          stroke="currentColor" stroke-width="1.35"/>
+        <path d="M7.5 4v12" stroke="currentColor" stroke-width="1.35"/>
+      </svg>
+    </span>
 
-    <span class="reachout__chat-status">ONLINE</span>
+    <span class="reachout__safari-icon" aria-hidden="true">
+      <!-- Back -->
+      <svg viewBox="0 0 20 20" fill="none">
+        <path d="M11.8 4.5L6.3 10l5.5 5.5"
+          stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+
+    <span class="reachout__safari-icon is-muted" aria-hidden="true">
+      <!-- Forward -->
+      <svg viewBox="0 0 20 20" fill="none">
+        <path d="M8.2 4.5l5.5 5.5-5.5 5.5"
+          stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+
+    <span class="reachout__safari-icon" aria-hidden="true">
+      <!-- Privacy shield -->
+      <svg viewBox="0 0 20 20" fill="none">
+        <path d="M10 2.8l6 2.3v4.6c0 3.4-2.3 6.2-6 7.8-3.7-1.6-6-4.4-6-7.8V5.1l6-2.3Z"
+          stroke="currentColor" stroke-width="1.3"
+          stroke-linejoin="round"/>
+        <path d="M7.3 9.8l1.8 1.8 3.7-3.8"
+          stroke="currentColor" stroke-width="1.3"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
 
   </div>
 
-  <div class="reachout__chat-thread" aria-live="polite">
+  <!-- ADDRESS -->
+  <div class="reachout__safari-address">
 
-    <!-- BOT MESSAGE -->
-    <div class="reachout__bubble-row reachout__bubble-row--received">
+    <svg class="reachout__safari-lock" viewBox="0 0 16 16" fill="none"
+      aria-hidden="true">
+      <rect x="3.5" y="7" width="9" height="7" rx="1.5"
+        stroke="currentColor" stroke-width="1.2"/>
+      <path d="M5.5 7V4.8a2.5 2.5 0 0 1 5 0V7"
+        stroke="currentColor" stroke-width="1.2"
+        stroke-linecap="round"/>
+    </svg>
 
-      <div class="reachout__bubble reachout__bubble--received">
+    <span>enzobicalho.vercel.app</span>
 
-        <div class="reachout__bubble-intro">
-          <span class="reachout__bubble-label">NOVA CONVERSA</span>
-          <p>Olá! 👋 Que tal começarmos uma conversa?</p>
-          <small>Me conta um pouco sobre sua ideia.</small>
-        </div>
+    <svg class="reachout__safari-reload" viewBox="0 0 20 20"
+      fill="none" aria-hidden="true">
+      <path d="M16 9.2a6 6 0 0 0-10.7-3L4 7.5"
+        stroke="currentColor" stroke-width="1.4"
+        stroke-linecap="round"/>
+      <path d="M4 4.5v3h3"
+        stroke="currentColor" stroke-width="1.4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M4 10.8a6 6 0 0 0 10.7 3L16 12.5"
+        stroke="currentColor" stroke-width="1.4"
+        stroke-linecap="round"/>
+      <path d="M16 15.5v-3h-3"
+        stroke="currentColor" stroke-width="1.4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
 
-        <form class="reachout__form" id="contact-form">
+  </div>
 
-          <label class="reachout__field">
-            <span>SEU NOME</span>
-            <input
-              type="text"
-              name="from_name"
-              placeholder="Como posso te chamar?"
-              maxlength="80"
-              autocomplete="name"
-              required
-            >
-          </label>
+  <!-- RIGHT ACTIONS -->
+  <div class="reachout__safari-right">
 
-          <label class="reachout__field">
-            <span>SEU E-MAIL</span>
-            <input
-              type="email"
-              name="reply_to"
-              placeholder="voce@email.com"
-              maxlength="120"
-              autocomplete="email"
-              required
-            >
-          </label>
+    <span class="reachout__safari-icon" aria-hidden="true">
+      <!-- Share -->
+      <svg viewBox="0 0 20 20" fill="none">
+        <path d="M10 12V2.8m0 0L6.8 6m3.2-3.2L13.2 6"
+          stroke="currentColor" stroke-width="1.4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 9.5v5.8c0 .9.7 1.7 1.7 1.7h8.6c.9 0 1.7-.8 1.7-1.7V9.5"
+          stroke="currentColor" stroke-width="1.4"
+          stroke-linecap="round"/>
+      </svg>
+    </span>
 
-          <label class="reachout__field">
-            <span>ASSUNTO</span>
-            <select name="subject" required>
-              <option value="" disabled selected>
-                Sobre o que vamos conversar?
-              </option>
-              <option value="Desenvolvimento web">Desenvolvimento web</option>
-              <option value="Design e identidade visual">Design e identidade visual</option>
-              <option value="Edição e motion">Edição e motion</option>
-              <option value="Outro projeto">Outro projeto</option>
-            </select>
-          </label>
+    <span class="reachout__safari-icon" aria-hidden="true">
+      <!-- New tab -->
+      <svg viewBox="0 0 20 20" fill="none">
+        <rect x="3" y="3" width="14" height="14" rx="2"
+          stroke="currentColor" stroke-width="1.35"/>
+        <path d="M10 6.5v7M6.5 10h7"
+          stroke="currentColor" stroke-width="1.35"
+          stroke-linecap="round"/>
+      </svg>
+    </span>
 
-          <label class="reachout__field">
-            <span>SUA MENSAGEM</span>
-            <textarea
-              name="message"
-              placeholder="Escreva sua ideia aqui..."
-              rows="4"
-              maxlength="3000"
-              required
-            ></textarea>
-          </label>
-
-          <div class="reachout__form-bottom">
-
-            <span
-              class="reachout__form-status"
-              id="contact-form-status"
-              aria-live="polite"
-            >
-              <span></span>
-              Pronto para enviar
-            </span>
-
-            <button class="reachout__send" type="submit">
-              <span>Enviar</span>
-
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M5 12h14M13 5l7 7-7 7"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-
-          </div>
-
-        </form>
-
-        <span class="reachout__bubble-time">Agora mesmo</span>
-
-      </div>
-
-    </div>
-
-    <!-- USER SENT MESSAGE -->
-    <div
-      class="reachout__bubble-row reachout__bubble-row--sent"
-      id="contact-sent-bubble"
-      hidden
-    >
-
-      <div class="reachout__bubble reachout__bubble--sent">
-
-        <span id="contact-sent-label">Enviado!</span>
-
-        <div class="reachout__sent-meta">
-          <small>Agora mesmo</small>
-
-          <svg
-            viewBox="0 0 18 12"
-            fill="none"
-            aria-label="Mensagem enviada"
-          >
-            <path
-              d="M1 6l3.5 4L12 1"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M6 6l3.5 4L17 1"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </div>
-
-      </div>
-
-    </div>
+    <span class="reachout__safari-tabs" aria-hidden="true">
+      <svg viewBox="0 0 20 20" fill="none">
+        <rect x="5" y="3" width="11" height="13" rx="2"
+          stroke="currentColor" stroke-width="1.3"/>
+        <path d="M3 6v9a2 2 0 0 0 2 2h8"
+          stroke="currentColor" stroke-width="1.3"
+          stroke-linecap="round"/>
+      </svg>
+    </span>
 
   </div>
 
 </div>
+
+
+  <!-- SAFARI PAGE CONTENT -->
+
+
+<!-- SAFARI PAGE CONTENT -->
+<div class="reachout__safari-page">
+
+
+<div class="eb-assistant">
+
+  <!-- HEADER -->
+  <header class="eb-assistant__header">
+    <div class="eb-assistant__identity">
+      <div class="eb-assistant__avatar"><img src="assets/Logo.svg" alt="EB"></div>
+
+      <div class="eb-assistant__identity-copy">
+        <strong>EB Assistant</strong>
+        <span>Portfolio assistant</span>
+      </div>
+    </div>
+
+    <div class="eb-assistant__online">
+      <span></span>
+      Online
+    </div>
+  </header>
+
+  <!-- CONVERSATION -->
+  <main class="eb-assistant__conversation">
+
+    <!-- USER MESSAGE -->
+    <div class="eb-assistant__user-message" data-chat-user>
+      Chat, onde posso encontrar Enzo Bicalho?
+    </div>
+
+    <!-- ASSISTANT MESSAGE -->
+    <div class="eb-assistant__assistant-message" data-chat-assistant>
+
+      <div class="eb-assistant__message-avatar"><img src="assets/Logo.svg" alt="EB"></div>
+
+      <div class="eb-assistant__message-body">
+
+        <div class="eb-assistant__message-heading">
+          <strong>EB Assistant</strong>
+          <span>just now</span>
+        </div>
+
+        <!-- ASSISTANT BUBBLE -->
+        <div class="eb-assistant__message-bubble">
+
+          <!-- THINKING -->
+
+<div class="eb-assistant__thinking" data-chat-thinking>
+
+  <div class="eb-assistant__lattice" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <span
+    class="eb-assistant__thinking-time"
+    data-chat-timer
+  >00:00</span>
+
+</div>
+
+
+          <!-- RESPONSE -->
+
+<!-- RESPONSE -->
+<div class="eb-assistant__response" data-chat-response>
+
+  <div class="eb-assistant__answer-bubble">
+
+    <p>
+      Você pode encontrar Enzo Bicalho nestas plataformas.
+      Escolha uma delas para conhecer seus projetos ou entrar em contato.
+    </p>
+
+<div class="eb-assistant__links">
+
+  <a href="https://github.com/EnzoBicalho"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="eb-assistant__link"
+     aria-label="GitHub">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="svgrepo-503359">
+  <title>github</title>
+  <rect width="24" height="24" fill="none"/>
+  <path d="M12,2A10,10,0,0,0,8.84,21.5c.5.08.66-.23.66-.5V19.31C6.73,19.91,6.14,18,6.14,18A2.69,2.69,0,0,0,5,16.5c-.91-.62.07-.6.07-.6a2.1,2.1,0,0,1,1.53,1,2.15,2.15,0,0,0,2.91.83,2.16,2.16,0,0,1,.63-1.34C8,16.17,5.62,15.31,5.62,11.5a3.87,3.87,0,0,1,1-2.71,3.58,3.58,0,0,1,.1-2.64s.84-.27,2.75,1a9.63,9.63,0,0,1,5,0c1.91-1.29,2.75-1,2.75-1a3.58,3.58,0,0,1,.1,2.64,3.87,3.87,0,0,1,1,2.71c0,3.82-2.34,4.66-4.57,4.91a2.39,2.39,0,0,1,.69,1.85V21c0,.27.16.59.67.5A10,10,0,0,0,12,2Z" fill="#fff"/>
+</symbol></svg>
+<svg aria-hidden="true"><use href="#svgrepo-503359" /></svg>
+  </a>
+
+  <a href="https://www.instagram.com/ezbicalho/"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="eb-assistant__link"
+     aria-label="Instagram">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" id="svgrepo-521711">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z" fill="#FFF"/>
+<path d="M18 5C17.4477 5 17 5.44772 17 6C17 6.55228 17.4477 7 18 7C18.5523 7 19 6.55228 19 6C19 5.44772 18.5523 5 18 5Z" fill="#FFF"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.65396 4.27606C1 5.55953 1 7.23969 1 10.6V13.4C1 16.7603 1 18.4405 1.65396 19.7239C2.2292 20.8529 3.14708 21.7708 4.27606 22.346C5.55953 23 7.23969 23 10.6 23H13.4C16.7603 23 18.4405 23 19.7239 22.346C20.8529 21.7708 21.7708 20.8529 22.346 19.7239C23 18.4405 23 16.7603 23 13.4V10.6C23 7.23969 23 5.55953 22.346 4.27606C21.7708 3.14708 20.8529 2.2292 19.7239 1.65396C18.4405 1 16.7603 1 13.4 1H10.6C7.23969 1 5.55953 1 4.27606 1.65396C3.14708 2.2292 2.2292 3.14708 1.65396 4.27606ZM13.4 3H10.6C8.88684 3 7.72225 3.00156 6.82208 3.0751C5.94524 3.14674 5.49684 3.27659 5.18404 3.43597C4.43139 3.81947 3.81947 4.43139 3.43597 5.18404C3.27659 5.49684 3.14674 5.94524 3.0751 6.82208C3.00156 7.72225 3 8.88684 3 10.6V13.4C3 15.1132 3.00156 16.2777 3.0751 17.1779C3.14674 18.0548 3.27659 18.5032 3.43597 18.816C3.81947 19.5686 4.43139 20.1805 5.18404 20.564C5.49684 20.7234 5.94524 20.8533 6.82208 20.9249C7.72225 20.9984 8.88684 21 10.6 21H13.4C15.1132 21 16.2777 20.9984 17.1779 20.9249C18.0548 20.8533 18.5032 20.7234 18.816 20.564C19.5686 20.1805 20.1805 19.5686 20.564 18.816C20.7234 18.5032 20.8533 18.0548 20.9249 17.1779C20.9984 16.2777 21 15.1132 21 13.4V10.6C21 8.88684 20.9984 7.72225 20.9249 6.82208C20.8533 5.94524 20.7234 5.49684 20.564 5.18404C20.1805 4.43139 19.5686 3.81947 18.816 3.43597C18.5032 3.27659 18.0548 3.14674 17.1779 3.0751C16.2777 3.00156 15.1132 3 13.4 3Z" fill="#fff"/>
+</symbol></svg>
+<svg aria-hidden="true"><use href="#svgrepo-521711" /></svg>
+  </a>
+
+  <a href="mailto:enzobicalhocontato@gmail.com"
+     class="eb-assistant__link"
+     aria-label="Email">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" fill="#FFF" viewBox="0 0 32 32" version="1.1" id="svgrepo-473621">
+<title>gmail</title>
+<path d="M30.996 7.824v17.381c0 0 0 0 0 0.001 0 1.129-0.915 2.044-2.044 2.044-0 0-0 0-0.001 0h-4.772v-11.587l-8.179 6.136-8.179-6.136v11.588h-4.772c0 0 0 0-0 0-1.129 0-2.044-0.915-2.044-2.044 0-0 0-0.001 0-0.001v0-17.381c0-0 0-0.001 0-0.001 0-1.694 1.373-3.067 3.067-3.067 0.694 0 1.334 0.231 1.848 0.619l-0.008-0.006 10.088 7.567 10.088-7.567c0.506-0.383 1.146-0.613 1.84-0.613 1.694 0 3.067 1.373 3.067 3.067v0z"/>
+</symbol></svg>
+<svg aria-hidden="true"><use href="#svgrepo-473621" /></svg>
+  </a>
+
+</div>
+  </div>
+
+  <div class="eb-assistant__ending">
+    Let me know if you need anything else.
+  </div>
+
+</div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- PROMPT BAR -->
+  <div class="eb-assistant__promptbar">
+
+    <div class="eb-assistant__promptbar-input">
+      <span data-chat-prompt-text>Ask anything...</span>
+    </div>
+
+    <div class="eb-assistant__promptbar-actions">
+
+      <div class="eb-assistant__promptbar-left">
+
+        <span class="eb-assistant__promptbar-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path
+              d="M10 4v12M4 10h12"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
+
+        <span class="eb-assistant__promptbar-divider"></span>
+
+        <span class="eb-assistant__promptbar-model">
+          <span class="eb-assistant__promptbar-model-dot"></span>
+          EB Model
+          <span class="eb-assistant__promptbar-chevron">⌄</span>
+        </span>
+
+      </div>
+
+      <div class="eb-assistant__promptbar-right">
+
+        <span class="eb-assistant__promptbar-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path
+              d="M10 3v9m0 0 3-3m-3 3L7 9"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M4 13v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </span>
+
+        <span
+          class="eb-assistant__promptbar-send"
+          data-chat-send
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 20 20" fill="none">
+            <path
+              d="M10 15V5m0 0L6 9m4-4 4 4"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="eb-assistant__disclaimer">
+    EB Assistant can make mistakes. Check important information.
+  </div>
+
+</div>
+
+</div>
+
+</div>
+
+
+      <!-- CARD 02: IPHONE / CHAT -->
+      <div class="reachout__message-card">
+
+        <div class="reachout__phone-screen">
+
+          <span class="reachout__status-time"></span>
+
+          <div class="reachout__chat-header">
+
+            <div class="reachout__chat-avatar">
+              <img src="assets/Logo.png" alt="Enzo Bicalho">
+              <span></span>
+            </div>
+
+            <div class="reachout__chat-identity">
+              <strong>Enzo Bicalho</strong>
+              <small>Disponível para conversar</small>
+            </div>
+
+            <span class="reachout__chat-status">ONLINE</span>
+
+          </div>
+
+          <div class="reachout__chat-thread" aria-live="polite">
+
+            <!-- MENSAGEM RECEBIDA -->
+            <div class="reachout__bubble-row reachout__bubble-row--received">
+
+              <div class="reachout__bubble reachout__bubble--received">
+
+                <div class="reachout__bubble-intro">
+                  <span class="reachout__bubble-label">NOVA CONVERSA</span>
+
+                  <p>Vamos conversar sobre seu próximo projeto?</p>
+
+                  <small>
+                    Me conta um pouco sobre sua ideia. Estou pronto para ouvir!
+                  </small>
+                </div>
+
+                <form class="reachout__form" id="contact-form">
+
+                  <label class="reachout__field">
+                    <span>SEU NOME</span>
+                    <input type="text" name="from_name"
+                      placeholder="Como posso te chamar?"
+                      autocomplete="name" required>
+                  </label>
+
+                  <label class="reachout__field">
+                    <span>SEU E-MAIL</span>
+                    <input type="email" name="reply_to"
+                      placeholder="seu@email.com"
+                      autocomplete="email" required>
+                  </label>
+
+                  <label class="reachout__field">
+                    <span>ASSUNTO</span>
+                    <select name="subject" required>
+                      <option value="" disabled selected>Selecione um assunto</option>
+                      <option value="Desenvolvimento web">Desenvolvimento web</option>
+                      <option value="Design">Design</option>
+                      <option value="Outro projeto">Outro projeto</option>
+                    </select>
+                  </label>
+
+                  <label class="reachout__field">
+                    <span>SUA MENSAGEM</span>
+                    <textarea name="message"
+                      placeholder="Me conte um pouco sobre sua ideia..."
+                      rows="3" required></textarea>
+                  </label>
+
+                  <div class="reachout__form-bottom">
+
+                    <div class="reachout__form-status" id="contact-form-status">
+                      <span></span>
+                      <small>Pronto para enviar</small>
+                    </div>
+
+                    <button class="reachout__send" type="submit">
+                      <span>Enviar mensagem</span>
+                    </button>
+
+                  </div>
+
+                </form>
+
+                <span class="reachout__bubble-time">Agora</span>
+
+              </div>
+            </div>
+
+            <!-- MENSAGEM ENVIADA -->
+            <div
+              class="reachout__bubble-row reachout__bubble-row--sent"
+              id="contact-sent-bubble"
+              hidden
+            >
+              <div class="reachout__bubble reachout__bubble--sent">
+
+                <span id="contact-sent-label" class="reachout__sent-label">
+                  Enviado!
+                </span>
+
+<div class="reachout__sent-meta">
+  <span class="reachout__sent-time"></span>
+
+  <svg
+    class="reachout__read-receipt"
+    viewBox="0 0 20 14"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-label="Mensagem lida"
+  >
+    <!-- Primeiro check -->
+<path data-sent-check class="reachout__check-one" d="M1.5 7L5.5 11L13 2.5" />
+<path data-sent-check class="reachout__check-two" d="M7 7L11 11L18.5 2.5" />
+  </svg>
+</div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
 
     </div>
 
@@ -711,6 +956,15 @@
       </div>
     </div>
 
+    <script>
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        window.scrollTo(0, 0);
+      });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js" defer></script>

@@ -2,11 +2,19 @@ import {initPortfolioSections} from './portfolio-sections.js?v=20261127-reading-
 import {initStaggeredMenu} from './staggered-menu.js?v=20261126-1';
 import {initPillNav} from './pill-nav.js?v=20261126-1';
 import {startAssetLoader} from "./asset-loader.js?v=20261127-legible-5";
+import { initReachoutGlass } from './reachout-glass.js?v=20261225-1';
 gsap.registerPlugin(ScrollTrigger);
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+window.addEventListener('beforeunload', () => {
+  window.scrollTo(0, 0);
+});
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lenis = new Lenis({ duration: 0.9, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.1 });
-
+lenis.scrollTo(0, { immediate: true });
 lenis.on("scroll", ScrollTrigger.update);
 gsap.ticker.add((time) => lenis.raf(time * 1000));
 gsap.ticker.lagSmoothing(0);
@@ -288,6 +296,7 @@ applyLanguage(activeLanguage);
 initPillNav();
 initStaggeredMenu({gsap,lenis,reduceMotion});
 initPortfolioSections({gsap,ScrollTrigger});
+initReachoutGlass();
 
 const menuToggle = document.querySelector("#menu-toggle");
 const siteMenu = document.querySelector("#site-menu");
