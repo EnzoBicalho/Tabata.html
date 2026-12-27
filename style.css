@@ -1221,3 +1221,13 @@ body.preloader-text-active .lh-mark{pointer-events:none;z-index:10001;}
 .preloader__progress{width:100%;margin:0;}
 .preloader__progress-line>span{transition:none;}
 .preloader__progress p{justify-content:center;margin-top:14px;font-variant-numeric:tabular-nums;}
+
+.pill-nav__bar {
+  --lg-underlay: 0.015;
+  --lg-spec: 0.22;
+  --lg-glint-exp: 1.5;
+  --lg-rim-exp: 1.15;
+  --lg-caustic-o: 0.4;
+
+  background: transparent !important;
+}

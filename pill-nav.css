@@ -497,3 +497,20 @@
 .site-header.pill-nav .pill-nav__track{flex:none;}
 .site-header.pill-nav .pill-nav__logo{width:44px;}
 @media(max-width:700px){.site-header.pill-nav{top:12px;}}
+
+@keyframes headerExpand {
+  0% {
+    transform: scaleX(0.08);
+    border-radius: 50%;
+  }
+
+  100% {
+    transform: scaleX(1);
+    border-radius: 12px;
+  }
+}
+
+.site-header.pill-nav .pill-nav__bar {
+  transform-origin: center;
+  animation: headerExpand 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
