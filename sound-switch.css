@@ -203,3 +203,32 @@
 .header-sound-control .lg-switch .thumb {
   width: 32.5px;
 }
+
+/* ========================================
+   MOBILE HEADER + SOUND CONTROL
+======================================== */
+
+@media (max-width: 700px) {
+
+  /* Header compacto */
+  .site-header.pill-nav {
+    --pn-x: 12px;
+
+    left: calc(50% - 136.5px);
+    right: auto;
+
+    margin-inline: 0;
+
+    width: min(184px, calc(100vw - 136px));
+    max-width: 100%;
+  }
+
+  /* Controle de áudio */
+  .header-sound-control {
+    top: 25.5px;
+
+    left: calc(50% + 59.5px);
+    right: auto;
+  }
+
+}

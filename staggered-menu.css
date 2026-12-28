@@ -406,3 +406,43 @@ body.staggered-menu-open{overflow:hidden;}
 .site-header.pill-nav .pill-nav__slot:last-child{grid-column:3;justify-self:end;}
 
 .site-header.pill-nav .pill-nav__logo{margin-left:16px;}
+
+/* ========================================
+   MOBILE HEADER + SOUND CONTROL
+   Layout calculado
+======================================== */
+
+@media (max-width: 700px) {
+
+  :root {
+    --mobile-header-width: min(420px, calc(100vw - 113px));
+    --mobile-group-width: calc(var(--mobile-header-width) + 89px);
+  }
+
+  /* Header */
+  .site-header.pill-nav {
+    width: var(--mobile-header-width);
+    max-width: none;
+
+    left: calc(50% - var(--mobile-group-width) / 2);
+    right: auto;
+
+    margin: 0;
+
+    --pn-x: clamp(8px, 2.5vw, 12px);
+  }
+
+  /* Switch de áudio */
+  .header-sound-control {
+    top: 25.5px;
+
+    left: calc(
+      50% - var(--mobile-group-width) / 2
+      + var(--mobile-header-width)
+      + 12px
+    );
+
+    right: auto;
+  }
+
+}

@@ -1,4 +1,4 @@
-
+import { startInspector } from './inspector.js';
 import { isSoundEnabled, setSoundEnabled } from './sound-manager.js?v=20261228-1';
 
 const menu = document.querySelector('#context-menu');
@@ -122,6 +122,11 @@ if (menu) {
 
         case 'copy-url':
           await navigator.clipboard.writeText(window.location.href);
+          break;
+
+        case 'inspect':
+          closeMenu();
+          startInspector();
           break;
 
         case 'toggle-sound':
