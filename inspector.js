@@ -1,3 +1,31 @@
+import { playSound } from './sound-manager.js?v=20261228-1';
+
+// ========================================
+// INSPECTOR SOUNDS
+// ========================================
+
+const inspectorSounds = {
+  select: new Audio('/assets/Audios/Select.ogg'),
+  open: new Audio('/assets/Audios/SelectUP.ogg'),
+  close: new Audio('/assets/Audios/SelectCLOSE.ogg')
+};
+
+Object.values(inspectorSounds).forEach(audio => {
+  audio.preload = 'auto';
+  audio.volume = 0.45;
+});
+
+function playInspectorSound(audio) {
+  if (audio === inspectorSounds.select) {
+    // Cancela a reprodução anterior do Select.
+    audio.pause();
+    audio.currentTime = 0;
+  }
+
+  playSound(audio);
+}
+
+let hoveredElement = null;
 let inspectorActive = false;
 let inspectorUI = null;
 let highlight = null;
@@ -453,7 +481,13 @@ function showElementDetails(element) {
   const info = getElementInfo(element);
   const panel = inspectorUI.querySelector('.eb-inspector__panel');
 
+  const panelWasHidden = panel.style.display === 'none';
+
   panel.style.display = 'flex';
+
+  if (panelWasHidden) {
+    playInspectorSound(inspectorSounds.open);
+  }
 
   inspectorUI.querySelector('.eb-inspector__empty').hidden = true;
   inspectorUI.querySelector('.eb-inspector__details').hidden = false;
@@ -508,7 +542,14 @@ function handlePointerMove(event) {
   if (isInspectorElement(element)) {
     highlight.style.display = 'none';
     tooltip.style.display = 'none';
+    hoveredElement = null;
     return;
+  }
+
+  // Toca somente quando identifica um novo elemento.
+  if (element !== hoveredElement) {
+    hoveredElement = element;
+    playInspectorSound(inspectorSounds.select);
   }
 
   updateHighlight(element);
@@ -586,6 +627,17 @@ function stopPicking() {
 }
 
 function stopInspector() {
+  const panel = inspectorUI?.querySelector(
+    '.eb-inspector__panel'
+  );
+
+  const panelWasVisible =
+    panel && panel.style.display !== 'none';
+
+  if (panelWasVisible) {
+    playInspectorSound(inspectorSounds.close);
+  }
+
   stopPicking();
 
   document.removeEventListener('keydown', handleKeyDown, true);
@@ -596,6 +648,7 @@ function stopInspector() {
   highlight = null;
   tooltip = null;
   selectedElement = null;
+  hoveredElement = null;
 }
 
 export function startInspector() {
