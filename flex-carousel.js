@@ -1,6 +1,7 @@
 // Adapted from the React/OGL FlexCarousel supplied by the user.
 // The shader sources, spring dynamics, lens presets and pointer engine are retained.
 import {Renderer,Program,Mesh,Triangle,Plane,Texture,RenderTarget} from './vendor/ogl-1.0.11.js';
+import {playSound} from './sound-manager.js?v=20261228-1';
 const BEND_PRESETS = {
   liquid: {
     lensWidth: 0.74,
@@ -505,7 +506,7 @@ export function createFlexCarousel(container,items,options={}){
       focus.target = 1;
       // Play project focus sound
       projectFocusAudio.currentTime = 0;
-      projectFocusAudio.play().catch(() => {/* autoplay blocked, ignore */});
+      playSound(projectFocusAudio);
       setFocusOpen(true);
       dirty = true;
       start();
@@ -517,7 +518,7 @@ export function createFlexCarousel(container,items,options={}){
       focus.target = 0;
       // Play project focus down sound
       projectFocusDownAudio.currentTime = 0;
-      projectFocusDownAudio.play().catch(() => {/* autoplay blocked, ignore */});
+      playSound(projectFocusDownAudio);
       setFocusOpen(false);
       dirty = true;
       start();

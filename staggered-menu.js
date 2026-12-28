@@ -1,3 +1,5 @@
+import { playSound } from './sound-manager.js?v=20261228-1';
+
 // Timings, layers and item choreography from the user-supplied StaggeredMenu.
 export function initStaggeredMenu({gsap,lenis,reduceMotion}){
  const root=document.querySelector('.staggered-menu-wrapper'),button=document.querySelector('#staggered-menu-toggle');
@@ -139,7 +141,7 @@ export function initStaggeredMenu({gsap,lenis,reduceMotion}){
   if(open){
    // Play menu open sound
    menuAudio.currentTime = 0;
-   menuAudio.play().catch(() => {/* autoplay blocked, ignore */});
+   playSound(menuAudio);
    
    priorOverflow=document.body.style.overflow;document.body.style.overflow='hidden';lenis.stop();root.classList.add('is-visible');
    const tl=buildOpenTimeline();if(reduceMotion)tl.progress(1);else tl.play(0);

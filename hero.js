@@ -24,7 +24,11 @@ export async function initHero({gsap,ScrollTrigger,lenis,reduceMotion=false}){
   let renderer;
   try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});}
   catch(error){root.dataset.renderer='fallback';console.warn('Hero: WebGL unavailable; showing fallback.',error);if(!reduceMotion)gsap.set(root.querySelector('.lh-fallback img'),{yPercent:110});afterLoading(()=>{if(reduceMotion)return;introTimeline=gsap.timeline();introTimeline.fromTo(root.querySelector('.lh-fallback img'),{yPercent:110},{yPercent:0,duration:1.25,ease:'power3.out'},0);enterChrome(introTimeline);});window.addEventListener('pagehide',()=>{introTimeline?.kill();disposeHeader();abort.abort();},{once:true});return;}
-  const pixelRatio = Math.min(devicePixelRatio || 1, 1.5);renderer.setPixelRatio(pixelRatio);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const lowPowerDevice =
+    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  const pixelRatio = Math.min(devicePixelRatio || 1, lowPowerDevice ? 1.15 : 1.5);
+  renderer.setPixelRatio(pixelRatio);renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.NoToneMapping;renderer.autoClear=false;
   renderer.setClearColor(0x000000,0);
   // Keep actual HTML typography between the animated background and portrait.
@@ -39,11 +43,13 @@ export async function initHero({gsap,ScrollTrigger,lenis,reduceMotion=false}){
   scene.add(portrait);alternate.add(blueprint);addStudioLights(scene);
   const quadScene=new THREE.Scene(),quadCamera=new THREE.Camera(),quadGeometry=new THREE.PlaneGeometry(2,2);
   const quad=new THREE.Mesh(quadGeometry);quad.frustumCulled=false;quadScene.add(quad);
-  const target = () => new THREE.WebGLRenderTarget(1, 1, {
+  const target = (depthBuffer) => new THREE.WebGLRenderTarget(1, 1, {
     samples: 0,
-    depthBuffer: true
+    depthBuffer,
+    stencilBuffer: false
   });
-  const portraitTarget=target(),blueprintTarget=target(),noiseTarget=target(),flowTarget=target();
+  const portraitTarget=target(true),blueprintTarget=target(true);
+  const noiseTarget=target(false),flowTarget=target(false);
 
   const point=new THREE.Vector2(),smooth=new THREE.Vector2(),previousPoint=new THREE.Vector2();
   const flowPoint=new THREE.Vector2(),fluidPointer=new THREE.Vector2(),idle=new THREE.Vector2();
@@ -63,8 +69,8 @@ export async function initHero({gsap,ScrollTrigger,lenis,reduceMotion=false}){
     uniforms:{velocity:{value:fluid.texture}},depthTest:false,depthWrite:false});
   const state={reveal:reduceMotion?1:0,entrance:reduceMotion?1:0,blueprint:0,attenuation:1,scroll:0,pace:0};
   let width=0,height=0,mobile=false,visible=true,locked=false,disposed=false,lost=false;
-  let frame=0,last=performance.now(),origin=last,lastMove=last,idleStart=last+2666.6667,flowAccumulator=0;
-  let started=false,hoverTween,attenuationTween,scrollTrigger;
+  let frame=0,loopRunning=false,loopReady=false,last=performance.now(),origin=last,lastMove=last,idleStart=last+2666.6667,flowAccumulator=0;
+  let started=false,loadingFinished=false,hoverTween,attenuationTween,scrollTrigger;
   const idleProgress={x:0,y:0};
   const idleTimeline=gsap.timeline({paused:true,repeat:-1,repeatDelay:3})
     .fromTo(idleProgress,{x:0},{x:1,duration:2.5,ease:'power1.inOut'},0)
@@ -137,10 +143,31 @@ export async function initHero({gsap,ScrollTrigger,lenis,reduceMotion=false}){
   },{signal});
   root.addEventListener('touchmove',(event)=>{if(locked)event.preventDefault();},{signal,passive:false});
   root.addEventListener('keydown',(event)=>{if(event.key==='Escape'){unlock();revealBlueprint(0);}},{signal});
+  function startLoop(){
+    if(loopRunning||!loopReady||disposed||lost||!started||!visible||document.hidden)return;
+    loopRunning=true;
+    last=performance.now();
+    frame=requestAnimationFrame(draw);
+  }
+  function stopLoop(){
+    if(!loopRunning)return;
+    loopRunning=false;
+    cancelAnimationFrame(frame);
+    frame=0;
+  }
   const observer=new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting;
-    if(!visible&&locked)unlock();
+    if(!visible){
+      if(locked)unlock();
+      stopLoop();
+    }else{
+      startLoop();
+    }
   },{threshold:[0,.25,.5,1]});observer.observe(root);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)stopLoop();
+    else startLoop();
+  },{signal});
 
   if(!reduceMotion){
     function shrinkHero(self){
@@ -154,22 +181,30 @@ export async function initHero({gsap,ScrollTrigger,lenis,reduceMotion=false}){
   }
 
   function start(){
-    if(started||disposed)return;started=true;
+    // Do not begin the entrance timeline until the renderer is warmed and the
+    // render loop can actually draw every animation frame.
+    if(started||disposed||!loopReady)return;started=true;
     origin=performance.now();lastMove=origin;idleStart=origin+2666.6667;idleTimeline.pause(0);fluid.reset();
     renderer.setRenderTarget(flowTarget);renderer.setClearColor(0xffffff,1);renderer.clear();renderer.setClearColor(0,0);renderer.setRenderTarget(null);
     root.dataset.entrance='playing';
     if(!reduceMotion){introTimeline=gsap.timeline({onComplete:()=>{root.dataset.entrance='complete';}}).to(state,{entrance:1,duration:1.25,ease:'power3.out'},0).to(state,{reveal:1,duration:1.1,ease:'power1.inOut'},0);enterChrome(introTimeline);}
     else root.dataset.entrance='complete';
     root.classList.add('is-ready');root.dataset.renderer='webgl';
+    startLoop();
   }
-  // Start only once the loading surface has finished leaving the viewport.
-  afterLoading(start);
+  // The loader and GPU warmup can finish in either order. Start the entrance
+  // only after both are complete, so its GSAP timeline is never hidden
+  // behind a paused render loop.
+  afterLoading(()=>{loadingFinished=true;start();});
   function draw(now){
+    if(!loopRunning)return;
+    // Keep the RAF alive only while the Hero is actually visible and active.
+    if(disposed||lost||document.hidden||!visible||!started){
+      stopLoop();
+      return;
+    }
     frame=requestAnimationFrame(draw);
     const dt=Math.min((now-last)/1000,1/30);last=now;
-    // GPU assets have already been warmed once; leave the GPU idle while the
-    // preloader draws and travels, then resume for the portrait entrance.
-    if(disposed||lost||document.hidden||!visible||!started)return;
     const elapsed=(now-origin)/1000;
     positionPortrait();
     if(!reduceMotion&&started){
@@ -205,11 +240,10 @@ export async function initHero({gsap,ScrollTrigger,lenis,reduceMotion=false}){
       fluid.update(flowPoint);renderQuad(flowColor,flowTarget);flowAccumulator%=1/60;
     }
   }
-  canvas.addEventListener('webglcontextlost',(event)=>{event.preventDefault();lost=true;root.classList.remove('is-ready');root.dataset.renderer='fallback';if(locked)unlock();},{signal});
-  canvas.addEventListener('webglcontextrestored',()=>{lost=false;fluid.reset();root.classList.add('is-ready');root.dataset.renderer='webgl';},{signal});
-  frame=requestAnimationFrame(draw);
+  canvas.addEventListener('webglcontextlost',(event)=>{event.preventDefault();lost=true;stopLoop();root.classList.remove('is-ready');root.dataset.renderer='fallback';if(locked)unlock();},{signal});
+  canvas.addEventListener('webglcontextrestored',()=>{lost=false;fluid.reset();root.classList.add('is-ready');root.dataset.renderer='webgl';startLoop();},{signal});
   function dispose(){
-    if(disposed)return;disposed=true;cancelAnimationFrame(frame);abort.abort();observer.disconnect();resizeObserver.disconnect();introTimeline?.kill();
+    if(disposed)return;stopLoop();disposed=true;abort.abort();observer.disconnect();resizeObserver.disconnect();introTimeline?.kill();
     if(locked)unlock();document.body.classList.remove('hero-in-view');scrollTrigger?.kill();
     disposeHeader();
     idleTimeline.kill();hoverTween?.kill();attenuationTween?.kill();gsap.killTweensOf(state);
@@ -229,6 +263,8 @@ export async function initHero({gsap,ScrollTrigger,lenis,reduceMotion=false}){
   renderSubject(portrait,scene,portraitTarget);renderSubject(blueprint,alternate,blueprintTarget);
   fluid.update(new THREE.Vector2());renderQuad(flowColor,flowTarget);positionPortrait();
   renderSubject(portrait,scene,portraitTarget);renderSubject(blueprint,alternate,blueprintTarget);renderComposite();
+  loopReady=true;
+  if(loadingFinished)start();
   root.classList.add('is-ready');root.dataset.heroAssets='ready';root.hero={dispose,get state(){return {...state,portraitY:portrait.position.y,pointer:smooth.toArray(),renderer:renderer.info.render};}};
   return root.hero;
 }

@@ -31,6 +31,8 @@
     <link rel="stylesheet" href="flex-carousel.css?v=20261126-type-3" />
     <link rel="stylesheet" href="personal-profile.css?v=20261127-unclip-2" />
     <link rel="stylesheet" href="pill-nav.css?v=20261126-slate-glass-1" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@dazecoop/liquid-glass@0.1.3/lib/liquid-glass.css" />
+    <link rel="stylesheet" href="sound-switch.css?v=20261228-1" />
     <link rel="stylesheet" href="/glass-header/glass.css">
     <link rel="stylesheet" href="/glass-header/glass-header.css">
     <link rel="stylesheet" href="/glass-header/build/liquid-glass.css">
@@ -75,6 +77,58 @@
 <span class="pill-nav__logo"><a class="brand pill-nav__logo-link" href="#top" aria-label="Voltar ao início"><img src="assets/Logo.png" alt="" /></a></span>
 <nav class="pill-nav__bar" aria-label="Navegação principal"><div class="pill-nav__track"><ul class="pill-nav__list"><li class="pill-nav__slot"><button class="pill-nav__item sm-toggle" id="staggered-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="staggered-menu-panel"><span class="pill-nav__fill" aria-hidden="true"></span><span class="sm-toggle-textWrap" aria-hidden="true"><span class="sm-toggle-textInner"><span class="sm-toggle-line">Menu</span></span></span><span class="sm-icon" aria-hidden="true"><span class="sm-icon-line"></span><span class="sm-icon-line sm-icon-line-v"></span></span></button></li><li class="pill-nav__slot"><button class="pill-nav__item" id="language-toggle" type="button" aria-label="Mudar idioma para inglês"><span class="pill-nav__fill" aria-hidden="true"></span><span class="pill-nav__face language-toggle__active"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22q-2.05 0-3.875-.788t-3.187-2.15t-2.15-3.187T2 12q0-2.075.788-3.887t2.15-3.175t3.187-2.15T12 2q2.075 0 3.888.788t3.174 2.15t2.15 3.175T22 12q0 2.05-.788 3.875t-2.15 3.188t-3.175 2.15T12 22m0-2.05q.65-.9 1.125-1.875T13.9 16h-3.8q.3 1.1.775 2.075T12 19.95m-2.6-.4q-.45-.825-.787-1.713T8.05 16H5.1q.725 1.25 1.813 2.175T9.4 19.55m5.2 0q1.4-.45 2.488-1.375T18.9 16h-2.95q-.225.95-.562 1.838T14.6 19.55M4.25 14h3.4q-.075-.5-.112-.987T7.5 12t.038-1.012T7.65 10h-3.4q-.125.5-.187.988T4 12t.063 1.013t.187.987m5.4 0h4.7q.075-.5.113-.987T14.5 12t-.038-1.012T14.35 10h-4.7q-.075.5-.112.988T9.5 12t.038 1.013t.112.987m6.7 0h3.4q.125-.5.188-.987T20 12t-.062-1.012T19.75 10h-3.4q.075.5.113.988T16.5 12t-.038 1.013t-.112.987m-.4-6h2.95q-.725-1.25-1.812-2.175T14.6 4.45q.45.825.788 1.713T15.95 8M10.1 8h3.8q-.3-1.1-.775-2.075T12 4.05q-.65.9-1.125 1.875T10.1 8m-5 0h2.95q.225-.95.563-1.838T9.4 4.45Q8 4.9 6.912 5.825T5.1 8"/></svg></span><span class="pill-nav__face-alt" data-language-copy aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="m11.9 22l4.55-12h2.1l4.55 12H21l-1.075-3.05h-4.85L14 22zM4 19l-1.4-1.4l5.05-5.05q-.875-.875-1.588-2T4.75 8h2.1q.5.975 1 1.7t1.2 1.45q.825-.825 1.713-2.313T12.1 6H1V4h7V2h2v2h7v2h-2.9q-.525 1.8-1.575 3.7t-2.075 2.9l2.4 2.45l-.75 2.05l-3.05-3.125zm11.7-1.8h3.6l-1.8-5.1z"/></svg></span></button></li></ul></div></nav>
 <span class="pill-nav__rim pill-nav__rim--root" aria-hidden="true"></span></header>
+<div class="header-sound-control">
+<!-- SVG definitions: registrar apenas uma vez -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol viewBox="0 0 24 24" id="svgrepo-378708">
+    <path d="M2 14.9588L2 9.04123C2 8.46617 2.44772 8 3 8H6.58579C6.851 8 7.10536 7.8903 7.29289 7.69503L10.2929 4.30706C10.9229 3.65112 12 4.11568 12 5.04332V18.9567C12 19.8908 10.91 20.3524 10.2839 19.6834L7.29437 16.3145C7.10615 16.1134 6.84791 16 6.57824 16H3C2.44772 16 2 15.5338 2 14.9588Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16 8.5C17.3333 10.2778 17.3333 13.7222 16 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 5C22.9879 8.80835 23.0121 15.2171 19 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol viewBox="0 0 24 24" id="svgrepo-378707">
+    <path d="M22 15L16 9.00001M22 9L16 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M2 14.9588L2 9.04123C2 8.46617 2.44772 8 3 8H6.58579C6.851 8 7.10536 7.8903 7.29289 7.69503L10.2929 4.30706C10.9229 3.65112 12 4.11568 12 5.04332V18.9567C12 19.8908 10.91 20.3524 10.2839 19.6834L7.29437 16.3145C7.10615 16.1134 6.84791 16 6.57824 16H3C2.44772 16 2 15.5338 2 14.9588Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <!-- Alto-falante -->
+  <path
+    d="M2 14.9588L2 9.04123C2 8.46617 2.44772 8 3 8H6.58579C6.851 8 7.10536 7.8903 7.29289 7.69503L10.2929 4.30706C10.9229 3.65112 12 4.11568 12 5.04332V18.9567C12 19.8908 10.91 20.3524 10.2839 19.6834L7.29437 16.3145C7.10615 16.1134 6.84791 16 6.57824 16H3C2.44772 16 2 15.5338 2 14.9588Z"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Ondas sonoras -->
+  <g class="sound-waves">
+    <path d="M16 8.5C17.3333 10.2778 17.3333 13.7222 16 15.5"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    <path d="M19 5C22.9879 8.80835 23.0121 15.2171 19 19"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- X -->
+  <g class="sound-cross">
+    <path d="M16 9L22 15M22 9L16 15"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
+
+  <button type="button" role="switch"
+    aria-checked="true"
+    aria-label="Efeitos sonoros"
+    title="Efeitos sonoros"
+    class="lg-switch"
+    data-glass-switch>
+    <span class="refract"></span>
+    <span class="thumb"></span>
+    <span data-opt></span>
+    <span data-opt></span>
+  </button>
+</div>
 <div class="staggered-menu-wrapper fixed-wrapper" data-position="right" style="--sm-accent:#0000ff">
  <div class="sm-prelayers" aria-hidden="true"><div class="sm-prelayer" style="background:#566aff"></div><div class="sm-prelayer" style="background:#0000ff"></div></div>
 <aside id="staggered-menu-panel" class="staggered-menu-panel" aria-label="Navegação" aria-hidden="true" inert data-lenis-prevent>
@@ -1001,6 +1055,174 @@
       </div>
     </div>
 
+
+<!-- ========================================
+     EB CONTEXT MENU ICON SPRITE
+======================================== -->
+
+<svg xmlns="http://www.w3.org/2000/svg" class="context-menu__sprite" aria-hidden="true">
+  <symbol id="icon-reload" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 12a1 1 0 0 1-2 0A9.983 9.983 0 0 1 18.242 4.206V2.758a1 1 0 1 1 2 0v4a1 1 0 0 1-1 1h-4a1 1 0 0 1 0-2h1.743A7.986 7.986 0 0 0 4 12Zm17-1a1 1 0 0 0-1 1A7.986 7.986 0 0 1 7.015 18.242h1.742a1 1 0 1 0 0-2h-4a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-1.206A9.984 9.984 0 0 0 22 12a1 1 0 0 0-1-1Z"/>
+  </symbol>
+
+  <symbol id="icon-copy" viewBox="0 0 1024 1024">
+    <path fill="currentColor" d="M263.899 311.125c17.674 0 32 14.327 32 32 0 17.673-14.326 32-32 32-41.918 0-75.899 33.981-75.899 75.899v271.084c0 48.601 39.399 88 88 88h316.611c16.774 0 30.372-13.598 30.372-30.372.001-17.673 14.327-32 32-32 17.673 0 32 14.327 32 32 0 52.121-42.251 94.372-94.372 94.372H276c-83.947 0-152-68.052-152-152V451.024c0-77.264 62.635-139.899 139.899-139.899zM651.189 152a31.85 31.85 0 0 1 15.375 3.931c9.316 1.927 18.411 6.367 26.386 13.708l.84.787 90.933 86.909.195.186.193.192 89.979 88.962c3.285 3.248 6.052 6.713 8.334 10.327 8.157 5.799 13.478 15.327 13.478 26.098v181.388c0 83.947-68.053 152-152 152H484.414c-83.947 0-152-68.053-152-152V304c0-83.947 68.053-152 152-152h166.775zm-166.775 64c-48.601 0-88 39.399-88 88v260.488c0 48.601 39.399 88 88 88h260.488c48.601 0 88-39.399 88-88V442.497H655.098c-30.928 0-56-25.072-56-56V216H484.414zm178.684 162.497h153.149l-75.937-75.08-77.212-73.796v148.876z"/>
+  </symbol>
+
+  <symbol id="icon-link" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M8 7.5C5.51472 7.5 3.5 9.51472 3.5 12 3.5 14.4853 5.51472 16.5 8 16.5h1.5a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H8a7.5 7.5 0 1 1 0-15h1.5a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H8Z"/>
+    <path fill="currentColor" d="M6.5 11.5a1 1 0 0 1 1-1h9a1 1 0 0 1 0 2h-9a1 1 0 0 1-1-1Z"/>
+    <path fill="currentColor" d="M16 7.5h-1.5a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1H16a7.5 7.5 0 1 1 0 15h-1.5a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1H16a4.5 4.5 0 1 0 0-9Z"/>
+  </symbol>
+
+  <symbol id="icon-sound" viewBox="0 0 16 16">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
+      <polygon points="1.75 5.75 1.75 10.25 4.25 10.25 8.25 13.25 8.25 2.75 4.25 5.75"/>
+      <path d="M10.75 6.25s1 .5 1 1.75-1 1.75-1 1.75m1-6.5c2 1 3 2.5 3 4.75s-1 3.75-3 4.75"/>
+    </g>
+  </symbol>
+
+  <symbol id="icon-home" viewBox="0 0 24 24">
+    <path d="M19.0167 7.1419C19.6261 7.50161 20 8.15658 20 8.86423V18.0001C20 19.1047 19.1046 20.0001 18 20.0001H16C14.8954 20.0001 14 19.1047 14 18.0001V14C14 12.8955 13.1046 12 12 12S10 12.8955 10 14v4.0001C10 19.1047 9.10457 20.0001 8 20.0001H6C4.89543 20.0001 4 19.1047 4 18.0001V8.86423C4 8.15658 4.37395 7.50161 4.98335 7.1419l6-3.54167a2 2 0 0 1 2.03335 0l6 3.54167Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icon-folder" viewBox="0 0 24 24">
+    <path d="M3 8.2C3 7.07989 3 6.51984 3.21799 6.09202 3.40973 5.71569 3.71569 5.40973 4.09202 5.21799 4.51984 5 5.0799 5 6.2 5h3.47452c.48918 0 .73378 0 .96398.05526.204.04899.3991.1298.5781.23946.2018.12368.3748.29663.7207.64254l.1254.12548c.3459.34591.5189.51886.7207.64254.179.10966.3741.19047.5781.23946C13.5917 7 13.8363 7 14.3255 7H17.8c1.1201 0 1.6802 0 2.108.21799.3763.19174.6823.4977.874.87401C21 8.51984 21 9.0799 21 10.2v5.6c0 1.1201 0 1.6802-.21799 2.108-.1917.3763-.49771.6823-.87401.874C19.4802 19 18.9201 19 17.8 19H6.2c-1.12011 0-1.68016 0-2.10798-.21799-.37633-.19171-.68229-.49767-.87403-.874C3 17.4802 3 16.9201 3 15.8V8.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icon-person" viewBox="0 0 56 56">
+    <path fill="currentColor" d="M28 51.9063c13.0547 0 23.9064-10.8282 23.9064-23.9063C51.9064 14.9453 41.0312 4.0937 27.9765 4.0937 14.8983 4.0937 4.0937 14.9453 4.0937 28c0 13.0781 10.8281 23.9063 23.9063 23.9063ZM28 35.9922c-7.0547 0-12.4922 2.5078-14.8594 5.3203C10 37.7968 8.1014 33.1328 8.1014 28c0-11.039 8.8126-19.9219 19.8751-19.9219 11.0385 0 19.9214 8.8829 19.9454 19.9219.0236 5.1562-1.8983 9.8203-5.0626 13.3359C40.4922 38.5234 35.0547 35.9922 28 35.9922Zm0-3.9844c4.4999.0469 8.039-3.797 8.039-8.8359C36.039 18.4379 32.5235 14.5 28 14.5c-4.5 0-8.0859 3.9379-8.0391 8.6719C19.9843 28.2109 23.4765 31.9609 28 32.0078Z"/>
+  </symbol>
+
+  <symbol id="icon-hammer" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M5.484 2.917c.817.22 1.612.62 2.509 1.403a.75.75 0 0 1 .085 1.044l-.422.51 1.13.855.62-.802a.75.75 0 0 1 1.08-.113c.678.576.906 1.133.959 1.642.011.111.013.21.014.283v.044c.204.187.417.369.635.552l1.784-2.098-.712-.584-.1.018-.021.003a3.018 3.018 0 0 1-.395.051c-.132.006-.456.009-.736-.217a1.173 1.173 0 0 1-.388-.646c-.039-.16-.054-.33-.063-.436l-.002-.012a8.261 8.261 0 0 0-.012-.128c-1.814-1.199-3.99-1.864-5.965-1.37zm7.789 2.723h-.002.002ZM7.868 7.915l-1.17-.884-3.972 4.804a.25.25 0 0 0 .036.354l.913.73a.25.25 0 0 0 .354-.042l3.84-4.962ZM6.433 5a4.169 4.169 0 0 0-1.352-.638c-.463-.123-.908-.167-1.47-.224a42.642 42.642 0 0 0-.68-.073.75.75 0 0 1-.378-1.333c3.21-2.54 7.208-1.427 9.914.432a1.142 1.142 0 0 1 .428.681c.026.112.04.23.05.325a2.32 2.32 0 0 1 .285-.028c.143-.004.46.003.734.227l.148.12c.45.368.773.633 1.31 1.082a.75.75 0 0 1 .09 1.062l-2.757 3.24a.75.75 0 0 1-1.052.089l-.253-.21a23.8 23.8 0 0 1-1.146-.994 1.128 1.128 0 0 1-.34-.779c-.004-.066-.004-.141-.005-.192v-.03a2.37 2.37 0 0 0-.002-.089l-4.742 6.128a1.75 1.75 0 0 1-2.477.296l-.913-.73a1.75 1.75 0 0 1-.255-2.482L6.433 5Z"/>
+  </symbol>
+
+  <symbol id="icon-mail" viewBox="0 0 24 24">
+    <path d="M10 19H6.2c-1.1201 0-1.68016 0-2.10798-.218-.37633-.1917-.68229-.4977-.87403-.874C3 17.4802 3 16.9201 3 15.8V8.2c0-1.1201 0-1.68016.21799-2.10798.19174-.37633.4977-.68229.87403-.87403C4.51984 5 5.0799 5 6.2 5h11.6c1.1201 0 1.6801 0 2.108.21799.3763.19174.6823.4977.874.87403C21 6.51984 21 7.0799 21 8.2V10M20.6067 8.26229l-5.0568 3.37121c-1.283.8553-1.9245 1.283-2.6179 1.4492a4.0004 4.0004 0 0 1-1.8643 0c-.6934-.1662-1.33491-.5939-2.61795-1.4492L3.14746 8.09863M14 21l2.025-.405c.1765-.0353.2643-.053.3471-.0853.0731-.0286.1426-.0658.2069-.1107.0726-.0506.1362-.1142.2636-.2416L21 16c.5523-.5523.5523-1.4477 0-2-.5523-.5523-1.4477-.5523-2 0l-4.1574 4.1574c-.1274.1274-.191.191-.2416.2636-.0449.0643-.0821.1338-.1107.2069-.0323.0828-.05.1706-.0853.3471L14 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="icon-up" viewBox="0 0 1024 1024">
+    <path fill="currentColor" d="M281.6 533.9136a71.68 71.68 0 0 1-8.9088-100.9664l184.32-219.648c1.9456-2.2528 4.096-4.096 6.144-6.0416 1.024-.8192 1.7408-1.9456 2.7648-2.7648l.512-.3072c2.2528-1.8432 4.7104-3.3792 7.168-4.9152 1.6384-1.024 3.2768-2.3552 5.12-3.2768 2.048-1.024 4.3008-1.8432 6.5536-2.6624 2.048-.9216 4.096-1.8432 6.2464-2.56 2.3552-.6144 4.7104-.9216 7.0656-1.3312 2.1504-.512 4.3008-1.1264 6.5536-1.3312s4.5056 0 6.7584 0c2.3552 0 4.608-.2048 6.8608 0 2.2528.2048 4.4032.8192 6.5536 1.3312 2.3552.4096 4.7104.7168 7.0656 1.3312 2.048.7168 4.096 1.6384 6.2464 2.56 2.1504.8192 4.4032 1.536 6.5536 2.6624l5.12 3.2768c2.4576 1.536 4.9152 3.072 7.168 4.9152l.6144.3072c1.024.8192 1.6384 1.9456 2.56 2.7648 2.048 2.048 4.4032 3.7888 6.2464 6.0416l184.32 219.7504a71.68 71.68 0 0 1-109.7728 92.0576c-16.4864-19.6608-24.7808-29.4912-31.9488-30.9248a20.48 20.48 0 0 0-19.7632 7.168c-4.608 5.7344-4.608 18.5344-4.608 44.2368v218.7264a71.68 71.68 0 0 1-143.36 0V546.6112c0-29.3888 0-44.032-5.8368-49.9712a20.48 20.48 0 0 0-16.6912-6.144c-8.192.9216-17.7152 12.0832-36.5568 34.6112a71.68 71.68 0 0 1-101.0688 8.8064z"/>
+  </symbol>
+
+  <symbol id="icon-share" viewBox="-1 0 26 26">
+    <path fill="currentColor" d="M331 750c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3Zm-14-8c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.344 3 3-1.343 3-3 3Zm14-14c1.657 0 3 1.343 3 3s-1.343 3-3 3-3-1.343-3-3 1.343-3 3-3Zm0 14c-1.77 0-3.315.925-4.204 2.312l-5.355-3.06c.346-.68.559-1.438.559-2.252 0-.503-.097-.979-.235-1.437l5.571-3.183c.913.989 2.211 1.619 3.664 1.619 2.762 0 5-2.238 5-5s-2.238-5-5-5-5 2.238-5 5c0 .503.097.979.235 1.438l-5.571 3.182c-.913-.989-2.211-1.62-3.664-1.62-2.762 0-5 2.238-5 5s2.238 5 5 5c1.14 0 2.179-.396 3.02-1.038L320 743l6.055 3.46c-.02.18-.055.354-.055.54 0 2.762 2.238 5 5 5s5-2.238 5-5-2.238-5-5-5Z" transform="translate(-312 -726)"/>
+  </symbol>
+</svg>
+
+<!-- ========================================
+     EB CONTEXT MENU
+======================================== -->
+
+<div class="context-menu" id="context-menu" aria-hidden="true">
+
+  <div class="context-menu__header">
+    <span class="context-menu__title">QUICK MENU</span>
+    <span class="context-menu__brand">EB / MENU</span>
+  </div>
+
+  <div class="context-menu__group">
+
+    <button class="context-menu__item" data-action="reload">
+      <span class="context-menu__icon">
+        <svg viewBox="0 0 24 24"><use href="#icon-reload"/></svg>
+      </span>
+      <span>Recarregar página</span>
+    </button>
+
+    <button class="context-menu__item" data-action="copy-selection">
+      <span class="context-menu__icon">
+        <svg viewBox="0 0 24 24"><use href="#icon-copy"/></svg>
+      </span>
+      <span>Copiar seleção</span>
+    </button>
+
+    <button class="context-menu__item" data-action="copy-url">
+      <span class="context-menu__icon">
+        <svg viewBox="0 0 24 24"><use href="#icon-link"/></svg>
+      </span>
+      <span>Copiar link</span>
+    </button>
+
+    <button class="context-menu__item" data-action="toggle-sound">
+      <span class="context-menu__icon">
+        <svg viewBox="0 0 16 16"><use href="#icon-sound"/></svg>
+      </span>
+      <span>Alternar som</span>
+    </button>
+
+  </div>
+
+  <div class="context-menu__divider"></div>
+
+  <div class="context-menu__section">
+    <span class="context-menu__label">NAVEGAÇÃO</span>
+
+    <button class="context-menu__item" data-section="#inicio">
+      <span class="context-menu__icon">
+        <svg viewBox="0 0 24 24"><use href="#icon-home"/></svg>
+      </span>
+      <span>Início</span>
+    </button>
+
+    <button class="context-menu__item" data-section="#sobre">
+      <span class="context-menu__icon">
+        <svg viewBox="0 0 56 56"><use href="#icon-person"/></svg>
+      </span>
+      <span>Sobre</span>
+    </button>
+
+    <button class="context-menu__item" data-section="#projetos">
+      <span class="context-menu__icon">
+        <svg viewBox="0 0 24 24"><use href="#icon-folder"/></svg>
+      </span>
+      <span>Projetos</span>
+    </button>
+
+    <button class="context-menu__item" data-section="#servicos">
+      <span class="context-menu__icon">
+        <svg viewBox="0 0 16 16"><use href="#icon-hammer"/></svg>
+      </span>
+      <span>Serviços</span>
+    </button>
+
+    <button class="context-menu__item" data-section="#contato">
+      <span class="context-menu__icon">
+        <svg viewBox="0 0 24 24"><use href="#icon-mail"/></svg>
+      </span>
+      <span>Contato</span>
+    </button>
+  </div>
+
+  <div class="context-menu__divider"></div>
+
+  <div class="context-menu__group">
+
+    <button class="context-menu__item" data-action="back-to-top">
+      <span class="context-menu__icon">
+        <svg viewBox="0 0 1024 1024"><use href="#icon-up"/></svg>
+      </span>
+      <span>Voltar ao topo</span>
+    </button>
+
+    <button class="context-menu__item" data-action="share">
+      <span class="context-menu__icon">
+        <svg viewBox="-1 0 26 26"><use href="#icon-share"/></svg>
+      </span>
+      <span>Compartilhar página</span>
+    </button>
+
+  </div>
+
+  <div class="context-menu__footer">
+    <span>ENZO BICALHO</span>
+    <span>2026</span>
+  </div>
+
+</div>
+
+
     <script>
       if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
@@ -1013,7 +1235,9 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@dazecoop/liquid-glass@0.1.3/lib/liquid-glass.global.js"></script>
     <script type="module" src="script.js?v=20261127-unclip-2"></script>
+    <script type="module" src="sound-switch.js?v=20261228-1"></script>
     <script type="module" src="avatar-demo.js"></script>
     <script type="module" src="Heatwave.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>

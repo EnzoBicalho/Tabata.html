@@ -1,0 +1,184 @@
+/* Layout only. Liquid Glass handles the switch visuals. */
+
+.sound-switch-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sound-switch-slot .lg-switch {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+/* Sound control */
+
+.header-sound-control {
+  position: fixed;
+  top: 32px;
+  left: calc(50% + 280px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  z-index: 1000;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translate3d(0, -30px, 0) scale(0.92);
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+/* Enter */
+
+.header-sound-control.is-visible {
+  visibility: visible;
+  pointer-events: auto;
+
+  animation: soundControlEnter 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Exit */
+
+.header-sound-control.is-hiding {
+  visibility: visible;
+  pointer-events: none;
+
+  animation: soundControlExit 420ms cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
+.sound-icon {
+  width: 21px;
+  height: 21px;
+  color: var(--text-color, currentColor);
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.header-sound-control .lg-switch {
+  flex-shrink: 0;
+}
+
+/* Entrance bounce */
+
+@keyframes soundControlEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -50px, 0) scale(0.88);
+  }
+
+  48% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0) scale(1.06);
+  }
+
+  64% {
+    transform: translate3d(0, -5px, 0) scale(0.98);
+  }
+
+  78% {
+    transform: translate3d(0, 3px, 0) scale(1.015);
+  }
+
+  90% {
+    transform: translate3d(0, -1px, 0) scale(0.995);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Exit bounce */
+
+@keyframes soundControlExit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translate3d(0, 5px, 0) scale(1.025);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -30px, 0) scale(0.88);
+  }
+}
+
+@media (max-width: 700px) {
+  .header-sound-control {
+    top: 37px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-sound-control.is-visible,
+  .header-sound-control.is-hiding {
+    animation: none;
+  }
+}
+
+.sound-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--text-color, currentColor);
+  flex-shrink: 0;
+}
+
+/* Custom Liquid Glass Switch Colors */
+:root {
+  --lg-on: #2a37f3;
+  --lg-off: #252525;
+  --lg-surface: #030609;
+}
+
+.sound-icon use,
+.sound-icon path {
+  fill: none;
+  stroke: currentColor;
+}
+
+/* Sound icon animation */
+
+.sound-icon {
+  overflow: visible;
+}
+
+.sound-waves,
+.sound-cross {
+  transform-origin: center;
+  transition:
+    opacity 350ms cubic-bezier(.22, 1, .36, 1),
+    transform 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Sound ON */
+.sound-waves {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sound-cross {
+  opacity: 0;
+  transform: scale(.65) rotate(-35deg);
+}
+
+/* Sound OFF */
+.header-sound-control.is-muted .sound-waves {
+  opacity: 0;
+  transform: scale(.65);
+}
+
+.header-sound-control.is-muted .sound-cross {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}

@@ -258,10 +258,17 @@ export function initPillNav(){
       slot.addEventListener('pointerdown',event=>engine.press(event));
       slot.addEventListener('focusin',event=>engine.focus(index,event));
       slot.addEventListener('focusout',()=>engine.blur());
-      slot.querySelector('.pill-nav__item').addEventListener('click',()=>{
-        if(index>=links.length)return;
-        settingsRef.current.activeIndex=index;updateCurrent();engine.refresh();
-      });
+
+      const item = slot.querySelector('.pill-nav__item');
+
+      if (item) {
+        item.addEventListener('click',()=>{
+          if(index>=links.length)return;
+          settingsRef.current.activeIndex=index;
+          updateCurrent();
+          engine.refresh();
+        });
+      }
     });
     trackRef.current.addEventListener('pointerleave',()=>engine.leave());
     function updateCurrent(){links.forEach((link,index)=>{

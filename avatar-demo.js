@@ -1,3 +1,5 @@
+﻿import { playSound } from './sound-manager.js?v=20261228-1';
+
 ﻿
 // Avatar Demo - JavaScript puro com Discord Presence em tempo real
 // Melhorado com responsividade, alinhamento e card de status
@@ -92,7 +94,7 @@ function showStatusToast(status) {
   // Play notification up sound when toast appears (restarts immediately)
   // Reset currentTime to 0 to restart without pause, ensuring no delay between rapid clicks
   statusAudioUp.currentTime = 0;
-  statusAudioUp.play().catch(() => {/* autoplay blocked, ignore */});
+  playSound(statusAudioUp);
   statusAudioUpActive = true;
 
   // Clear any existing timer
@@ -103,7 +105,7 @@ function showStatusToast(status) {
   // Store timeout ID to cancel when new toast appears
   statusToastTimeoutId = setTimeout(() => {
     if (statusAudioDownActive) {
-      statusAudioDown.play().catch(() => {/* autoplay blocked, ignore */});
+      playSound(statusAudioDown);
       statusAudioDownActive = false;
     }
     toast.classList.add("is-exiting");
@@ -116,7 +118,7 @@ function showStatusToast(status) {
     statusAudioDownActive = true;
     // Play down sound if active
     if (statusAudioDownActive) {
-      statusAudioDown.play().catch(() => {/* autoplay blocked, ignore */});
+      playSound(statusAudioDown);
       statusAudioDownActive = false;
     }
     toast.classList.add("is-exiting");
@@ -132,7 +134,7 @@ function showStatusToast(status) {
       statusAudioDownActive = true;
       // Play down sound if active
       if (statusAudioDownActive) {
-        statusAudioDown.play().catch(() => {/* autoplay blocked, ignore */});
+        playSound(statusAudioDown);
         statusAudioDownActive = false;
       }
       toast.classList.add("is-exiting");

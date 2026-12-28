@@ -1,8 +1,10 @@
+import { playSound } from './sound-manager.js?v=20261228-1';
 import {initPortfolioSections} from './portfolio-sections.js?v=20261127-reading-2';
 import {initStaggeredMenu} from './staggered-menu.js?v=20261126-1';
 import {initPillNav} from './pill-nav.js?v=20261126-1';
 import {startAssetLoader} from "./asset-loader.js?v=20261127-legible-5";
 import { initReachoutGlass } from './reachout-glass.js?v=20261225-1';
+import './context-menu.js';
 gsap.registerPlugin(ScrollTrigger);
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
@@ -247,13 +249,13 @@ function showLanguageChangeToast(language) {
   // Play notification up sound when toast appears (restarts immediately)
   // Reset currentTime to 0 to restart without pause, ensuring no delay between rapid clicks
   languageAudioUp.currentTime = 0;
-  languageAudioUp.play().catch(() => {/* autoplay blocked, ignore */});
+  playSound(languageAudioUp);
   languageAudioUpActive = true;
 
   const dismiss = () => {
     // Play notification down sound when toast disappears (only if still active)
     if (languageAudioDownActive) {
-      languageAudioDown.play().catch(() => {/* autoplay blocked, ignore */});
+      playSound(languageAudioDown);
       languageAudioDownActive = false;
     }
     toast.classList.add("is-exiting");
@@ -539,7 +541,7 @@ document.addEventListener("click", (event) => {
   // Play dot click sound on left mouse button first
   if (event.button === 0) {
     dotAudio.currentTime = 0;
-    dotAudio.play().catch(() => {/* autoplay blocked, ignore */});
+    playSound(dotAudio);
   }
   
   const anchor = event.target.closest("a[href]");
@@ -742,25 +744,41 @@ function scrollReveal(el, opts = {}) {
 })();
 
 // --- Header: fixo, transição ao scroll ---
+// --- Header: fixo, transição ao scroll ---
 (function () {
   const header = document.querySelector(".site-header");
-  if (!header) return;
+  const control = document.querySelector(".header-sound-control");
+  const heroSection = document.querySelector(".hero");
+
+  if (!header || !heroSection) return;
+
   gsap.set(header, { yPercent: 0 });
 
-  const heroSection = document.querySelector(".hero");
-  if (!heroSection) return;
-
+  // Header: comportamento original
   ScrollTrigger.create({
     trigger: heroSection,
     start: "top top",
     end: "bottom top",
+
     onUpdate: (self) => {
-      if (self.progress > 0.05) {
-        header.classList.add("is-scrolled");
-      } else {
-        header.classList.remove("is-scrolled");
-      }
+      header.classList.toggle("is-scrolled", self.progress > 0.05);
+    }
+  });
+
+  // Switch: aparece quando o Hero termina
+  ScrollTrigger.create({
+    trigger: heroSection,
+    start: "bottom top",
+
+    onEnter: () => {
+      control?.classList.remove("is-hiding");
+      control?.classList.add("is-visible");
     },
+
+    onLeaveBack: () => {
+      control?.classList.remove("is-visible");
+      control?.classList.add("is-hiding");
+    }
   });
 })();
 

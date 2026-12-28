@@ -1,4 +1,5 @@
 import {initSpotlightCard} from './spotlight-card.js?v=20261126-1';
+import {playSound} from './sound-manager.js?v=20261228-1';
 
 const copy={
   pt:{
@@ -213,11 +214,7 @@ export function initPortfolioSections({gsap,ScrollTrigger}){
     try{
       sound.currentTime=0;
 
-      const playback=sound.play();
-
-      if(playback&&typeof playback.catch==='function'){
-        playback.catch(()=>{});
-      }
+      playSound(sound);
     }catch(error){
       // Audio errors must never interrupt the contact form.
     }
