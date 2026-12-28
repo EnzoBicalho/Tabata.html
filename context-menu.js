@@ -3,6 +3,28 @@ import { isSoundEnabled, setSoundEnabled } from './sound-manager.js?v=20261228-1
 
 const menu = document.querySelector('#context-menu');
 
+  // Context menu sounds
+  const contextSounds = {
+    open: new Audio('/assets/Audios/contextopen.ogg'),
+    close: new Audio('/assets/Audios/contextclose.ogg'),
+    select: new Audio('/assets/Audios/contextclique.ogg')
+  };
+
+  Object.values(contextSounds).forEach(audio => {
+    audio.preload = 'auto';
+    audio.volume = 0.45;
+  });
+
+  function playContextSound(audio) {
+    if (!isSoundEnabled()) return;
+
+    audio.currentTime = 0;
+
+    audio.play().catch(error => {
+      console.warn('Erro ao reproduzir som:', error);
+    });
+  }
+
 if (menu) {
   const soundSwitch = document.querySelector('[data-glass-switch]');
   const items = menu.querySelectorAll('.context-menu__item');
@@ -27,6 +49,7 @@ if (menu) {
     }
 
     menu.classList.add('is-visible');
+    playContextSound(contextSounds.open);
     menu.setAttribute('aria-hidden', 'false');
 
     // Posicionamento
@@ -49,8 +72,12 @@ if (menu) {
 
   // Fechar menu
   function closeMenu() {
+    if (!menu.classList.contains('is-visible')) return;
+
     menu.classList.remove('is-visible');
     menu.setAttribute('aria-hidden', 'true');
+
+    playContextSound(contextSounds.close);
   }
 
   document.addEventListener('pointerdown', (event) => {
@@ -68,6 +95,7 @@ if (menu) {
     item.addEventListener('click', async () => {
       if (item.disabled) return;
 
+      playContextSound(contextSounds.select);
       const action = item.dataset.action;
       const section = item.dataset.section;
 

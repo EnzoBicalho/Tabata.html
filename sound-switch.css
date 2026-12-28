@@ -182,3 +182,24 @@
   opacity: 1;
   transform: scale(1) rotate(0deg);
 }
+
+/* Compact sound control */
+
+.header-sound-control {
+  gap: 8px;
+}
+
+.header-sound-control .sound-icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* Compact Liquid Glass Switch */
+.header-sound-control .lg-switch {
+  width: 52px;
+  height: 23px;
+}
+
+.header-sound-control .lg-switch .thumb {
+  width: 32.5px;
+}

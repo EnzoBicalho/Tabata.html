@@ -14,3 +14,12 @@
 .user-cursor__pill{display:inline-flex;align-items:center;border-radius:999px;background:var(--cursor-accent);color:#fff;padding:5.04px 12.04px;font:500 14px/14px ui-sans-serif,system-ui,sans-serif;letter-spacing:normal;text-transform:none;white-space:nowrap;box-shadow:0 2px 10px rgb(0 0 0/.15);}
 body.has-custom-cursor,body.has-custom-cursor *{cursor:none!important;}
 @media(hover:none),(pointer:coarse){.user-cursor{display:none;}body.has-custom-cursor,body.has-custom-cursor *{cursor:auto!important;}}
+/* Cursor click bounce */
+
+.user-cursor__arrow {
+  transition: filter 180ms ease;
+}
+
+.user-cursor.is-pressed .user-cursor__arrow {
+  filter: drop-shadow(0 0 5px var(--cursor-accent));
+}
