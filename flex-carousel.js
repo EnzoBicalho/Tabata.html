@@ -209,8 +209,22 @@ export function createFlexCarousel(container,items,options={}){
   const projectFocusDownAudio = new Audio('/assets/Audios/PROJETOFOCUSDOWN.ogg');
   container.style.setProperty('--flex-carousel-half',settingsRef.current.cardHeight*50+'%');
   const caption=document.createElement('div');caption.className='flex-carousel__caption';caption.hidden=true;
-  const title=document.createElement('span');title.className='flex-carousel__title';
-  const name=document.createElement('span'),subtitle=document.createElement('span');subtitle.className='flex-carousel__subtitle';title.append(name,subtitle);
+  const title = document.createElement('span');
+  title.className = 'flex-carousel__title';
+
+  const nameRow = document.createElement('span');
+  nameRow.className = 'flex-carousel__name-row';
+
+  const name = document.createElement('span');
+
+  const badge = document.createElement('span');
+  badge.className = 'flex-carousel__badge';
+
+  const subtitle = document.createElement('span');
+  subtitle.className = 'flex-carousel__subtitle';
+
+  nameRow.append(name, badge);
+  title.append(nameRow, subtitle);
   const count=document.createElement('span');count.className='flex-carousel__count';count.setAttribute('aria-hidden','true');
   const digits=document.createElement('span');digits.className='flex-carousel__digits';
   const reels=Array.from({length:2},()=>{const digit=document.createElement('span');digit.className='flex-carousel__digit';const reel=document.createElement('span');reel.className='flex-carousel__reel';for(let i=0;i<10;i++){const n=document.createElement('span');n.textContent=i;reel.append(n);}digit.append(reel);digits.append(digit);return reel;});
@@ -218,7 +232,35 @@ export function createFlexCarousel(container,items,options={}){
   const link=document.createElement('a');link.className='flex-carousel__project-link';link.dataset.carouselControl='';
   const live=document.createElement('div');live.className='flex-carousel__live';live.setAttribute('aria-live','polite');live.setAttribute('aria-atomic','true');
   caption.append(title,count,link);container.append(caption,live);
-  function updateCaption(){const item=items[active];if(!item)return;name.textContent=item.title;subtitle.textContent=item.subtitle||'';caption.hidden=!revealed;count.toggleAttribute('data-hidden',focusOpen);link.href=item.href;link.textContent=document.documentElement.lang==='en'?'View project ↗':'Ver projeto ↗';const value=String(active+1).padStart(2,'0');reels.forEach((reel,i)=>reel.style.transform='translateY('+(-Number(value[i])*10)+'%)');live.textContent=item.title+', '+(active+1)+' / '+items.length;container.dataset.active=String(active);container.dataset.focused=String(focusOpen);}
+  function updateCaption() {
+  const item = items[active];
+  if (!item) return;
+
+  const isEnglish = document.documentElement.lang === 'en';
+
+  name.textContent = item.title;
+  subtitle.textContent = item.subtitle || '';
+
+  badge.textContent = isEnglish ? 'New' : 'Novo';
+  badge.style.display = item.badge ? 'inline-flex' : 'none';
+
+  caption.hidden = !revealed;
+  count.toggleAttribute('data-hidden', focusOpen);
+
+  link.href = item.href;
+  link.textContent = isEnglish ? 'View project ↗' : 'Ver projeto ↗';
+
+  const value = String(active + 1).padStart(2, '0');
+
+  reels.forEach((reel, i) => {
+    reel.style.transform = 'translateY(' + (-Number(value[i]) * 10) + '%)';
+  });
+
+  live.textContent = item.title + ', ' + (active + 1) + ' / ' + items.length;
+
+  container.dataset.active = String(active);
+  container.dataset.focused = String(focusOpen);
+}
   function setActive(value){active=value;title.style.animation='none';void title.offsetWidth;title.style.animation='';updateCaption();}
   function setRevealed(value){revealed=value;updateCaption();}
   function setFocusOpen(value){focusOpen=value;updateCaption();}
@@ -1162,7 +1204,14 @@ export function createFlexCarousel(container,items,options={}){
 
 export function initProjectsCarousel(){
   const section=document.querySelector('#projetos'),fallback=section?.querySelector('.project-list');if(!fallback)return;
-  const items=[...fallback.querySelectorAll('.project')].map(el=>({src:el.querySelector('img').getAttribute('src'),alt:el.querySelector('h3').textContent,title:el.querySelector('h3').textContent,subtitle:el.querySelector('.project__meta p').textContent,href:el.querySelector('a').getAttribute('href')}));
+  const items = [...fallback.querySelectorAll('.project')].map(el => ({
+  src: el.querySelector('img').getAttribute('src'),
+  alt: el.querySelector('h3').textContent,
+  title: el.querySelector('h3').textContent,
+  subtitle: el.querySelector('.project__meta p').textContent,
+  href: el.querySelector('a').getAttribute('href'),
+  badge: !!el.querySelector('.project__badge')
+}));
   const host=document.createElement('div');host.className='projects__carousel';
   const container=document.createElement('div');container.className='flex-carousel';container.tabIndex=0;container.setAttribute('role','region');container.setAttribute('aria-roledescription','carousel');container.setAttribute('aria-label','Projetos selecionados');host.append(container);fallback.before(host);
   const api=createFlexCarousel(container,items);if(!api){host.remove();return;}

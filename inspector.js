@@ -159,13 +159,99 @@ function formatHTML(html) {
 ======================================== */
 
 function getCSSInfo(element) {
-  const style = getComputedStyle(element);
+  const rules = [];
+  const checkedSheets = new Set();
 
-  const properties = [...style].sort();
+  // CSS INLINE DO PRÓPRIO ELEMENTO
+  if (element.style.cssText.trim()) {
+    rules.push({
+      selector: 'INLINE STYLE',
+      css: element.style.cssText
+    });
+  }
 
-  return properties.map(property => {
-    return `${property}: ${style.getPropertyValue(property).trim()};`;
-  }).join('\n');
+  // VERIFICA SE UMA REGRA REALMENTE CORRESPONDE AO ELEMENTO
+  function matchesElement(selector) {
+    try {
+      return element.matches(selector);
+    } catch {
+      return false;
+    }
+  }
+
+  // PERCORRE AS REGRAS CSS
+  function inspectRules(cssRules, context = []) {
+    for (const rule of cssRules) {
+
+      // Regras normais de CSS
+      if (rule instanceof CSSStyleRule) {
+        if (!matchesElement(rule.selectorText)) continue;
+
+        if (rule.style.cssText.trim()) {
+          rules.push({
+            selector: [
+              ...context,
+              rule.selectorText
+            ].join(' → '),
+            css: rule.style.cssText
+          });
+        }
+
+        continue;
+      }
+
+      // Media queries, supports, layers e outros agrupamentos
+      if (rule.cssRules) {
+        let nextContext = [...context];
+
+        if (rule.conditionText) {
+          nextContext.push(
+            `@${rule.constructor.name.replace('CSS', '').replace('Rule', '').toLowerCase()} ${rule.conditionText}`
+          );
+        } else if (rule.name) {
+          nextContext.push(`@layer ${rule.name}`);
+        }
+
+        inspectRules(rule.cssRules, nextContext);
+      }
+
+      // CSS importado
+      if (rule.styleSheet) {
+        inspectStyleSheet(rule.styleSheet, context);
+      }
+    }
+  }
+
+  // PERCORRE UMA STYLESHEET
+  function inspectStyleSheet(sheet, context = []) {
+    if (!sheet || checkedSheets.has(sheet)) return;
+
+    checkedSheets.add(sheet);
+
+    try {
+      inspectRules(sheet.cssRules, context);
+    } catch (error) {
+      // Algumas stylesheets externas bloqueiam acesso via CSSOM.
+    }
+  }
+
+  // ANALISA TODAS AS STYLESHEETS DA PÁGINA
+  [...document.styleSheets].forEach(sheet => {
+    inspectStyleSheet(sheet);
+  });
+
+  if (!rules.length) {
+    return '// Nenhuma regra CSS encontrada para este elemento.';
+  }
+
+  // FORMATA O RESULTADO
+  return rules.map(rule => {
+    return `${rule.selector} {\n  ${rule.css
+      .split(';')
+      .map(property => property.trim())
+      .filter(Boolean)
+      .join(';\n  ')};\n}`;
+  }).join('\n\n');
 }
 
 /* ========================================

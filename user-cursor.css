@@ -23,3 +23,7 @@ body.has-custom-cursor,body.has-custom-cursor *{cursor:none!important;}
 .user-cursor.is-pressed .user-cursor__arrow {
   filter: drop-shadow(0 0 5px var(--cursor-accent));
 }
+
+.user-cursor__arrow {
+  transform-origin: 0 0;
+}

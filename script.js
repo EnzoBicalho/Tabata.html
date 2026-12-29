@@ -100,6 +100,7 @@ const translations = {
     "contact-card.whatsapp.handle": "+55 31 98380-8351",
     "contact-card.github.label": "GITHUB",
     "contact-card.github.handle": "@bicas777",
+    "projects.lazr.badge": "Novo",
   },
   en: {
     "header.status": "AVAILABLE FOR PROJECTS",
@@ -170,6 +171,7 @@ const translations = {
     "contact-card.whatsapp.handle": "+55 31 98380-8351",
     "contact-card.github.label": "GITHUB",
     "contact-card.github.handle": "@enzobicalho",
+    "projects.lazr.badge": "New",
   },
 };
 

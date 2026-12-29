@@ -54,14 +54,18 @@ const stopBounce = {
   function finishReturn(){returning=false;root.classList.remove('is-returning');if(!controlled)root.classList.remove('is-agent-mode');}
   function hide(){finishReturn();visible=false;pressed=false;root.classList.remove('is-visible');document.body.classList.remove('has-custom-cursor');cancelAnimationFrame(frame);frame=0;last=0;initialized=false;}
   function render(){
-    arrow.style.transform = `translate3d(
-  ${p.x.value + stopBounce.offsetX}px,
-  ${p.y.value + stopBounce.offsetY}px,
+const cursorOffsetX = -3.4;
+const cursorOffsetY = -3.4;
+
+arrow.style.transform = `translate3d(
+  ${p.x.value + cursorOffsetX + stopBounce.offsetX}px,
+  ${p.y.value + cursorOffsetY + stopBounce.offsetY}px,
   0
 ) rotate(${p.angle.value}deg) scale(${p.scale.value})`;
-    label.style.transform = `translate3d(
-  ${l.x.value + stopBounce.offsetX}px,
-  ${l.y.value + stopBounce.offsetY}px,
+
+label.style.transform = `translate3d(
+  ${l.x.value + cursorOffsetX + stopBounce.offsetX}px,
+  ${l.y.value + cursorOffsetY + stopBounce.offsetY}px,
   0
 ) rotate(${l.angle.value}deg) scale(${l.scale.value})`;
     pill.style.transform=`translate(${offset.x.value}px,${offset.y.value}px)`;
